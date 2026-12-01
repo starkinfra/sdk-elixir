@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-01
 ### Added
 - template_replacements parameter to CreditNote, as a CreditNote.TemplateReplacements struct or a map
 - IssuingCard.update_multi and update_multi! functions, to update several cards in one request (PATCH /v2/issuing-card), through a patch_multi in the SDK's Rest module
