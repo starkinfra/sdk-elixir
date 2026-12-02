@@ -18,6 +18,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - holder_name, holder_tax_id and holder_external_id parameters to IssuingCard.update, to assign a holder to a pending card
 - dispute_id attribute to PixRequest resource
 - PixSubscriptionBacenId utility to generate Pix subscription bacenIds
+- AiKnowledgeBase, AiVoice, AiSpeech, AiTranscript, AiAgent, AiChat and AiMessage resources
 - Deprecated create pix infraction
 - StaticBrcode resource
 - DynamicBrcode resource
