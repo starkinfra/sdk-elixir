@@ -263,7 +263,7 @@ defmodule StarkInfra.DynamicBrcode do
 
   ## Parameters (required):
     - `:uuid` [string]: unique uuid returned when a DynamicBrcode is created. ex: "4e2eab725ddd495f9c98ffd97440702d"
-    - `:signature` [string]: base-64 digital signature received at response header "Digital-Signature"
+    - `:signature` [string]: base-64 digital signature received at response header "digital-signature"
 
   ## Options:
     - `:cache_pid` [PID, default nil]: PID of an Agent that holds the public key cache. verify does not return one, so create it once with `{:ok, cache_pid} = Agent.start_link(fn -> %{} end)` and pass it on every call to avoid requesting the public key from the API each time. If not provided, a new cache process will be generated and the public key will be requested again.

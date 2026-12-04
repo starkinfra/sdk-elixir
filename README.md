@@ -610,7 +610,7 @@ request = listen()  # this is the method you made to get the events posted to yo
 
 {authorization, _cache_pid} = StarkInfra.IssuingPurchase.parse!(
   content: request.content,
-  signature: request.headers["Digital-Signature"]
+  signature: request.headers["digital-signature"]  # Plug delivers header names in lowercase
 )
 
 send_response(  # you should also implement this method
@@ -1370,7 +1370,7 @@ request = listen()  # this is your handler to listen for authorization requests
 
 {pix_request, _cache_pid} = StarkInfra.PixRequest.parse!(
   content: request.content,
-  signature: request.headers["Digital-Signature"]
+  signature: request.headers["digital-signature"]  # Plug delivers header names in lowercase
 )
 
 IO.inspect(pix_request)
@@ -1464,7 +1464,7 @@ request = listen()  # this is your handler to listen for authorization requests
 
 {pix_reversal, _cache_pid} = StarkInfra.PixReversal.parse!(
   content: request.content,
-  signature: request.headers["Digital-Signature"]
+  signature: request.headers["digital-signature"]  # Plug delivers header names in lowercase
 )
 
 IO.inspect(pix_reversal)
@@ -2194,7 +2194,7 @@ request = listen() # this is the method you made to get the read requests posted
 
 uuid = StarkInfra.DynamicBrcode.verify!(
   uuid: request.url.get_parameter("uuid"),
-  signature: request.headers["Digital-Signature"]
+  signature: request.headers["digital-signature"]  # Plug delivers header names in lowercase
 )
 ```
 
@@ -2206,7 +2206,7 @@ Since `verify` does not return a `cache_pid`, create one once and pass it on eve
 
 uuid = StarkInfra.DynamicBrcode.verify!(
   uuid: request.url.get_parameter("uuid"),
-  signature: request.headers["Digital-Signature"],
+  signature: request.headers["digital-signature"],  # Plug delivers header names in lowercase
   cache_pid: cache_pid
 )
 ```
@@ -2225,7 +2225,7 @@ request = listen() # this is the method you made to get the read requests posted
 
 uuid = StarkInfra.DynamicBrcode.verify!(
   uuid: request.url.get_parameter("uuid"),
-  signature: request.headers["Digital-Signature"]
+  signature: request.headers["digital-signature"]  # Plug delivers header names in lowercase
 )
 
 invoice = get_my_invoice(uuid) # you should implement this method to get the information of the BR code from its uuid
@@ -2265,7 +2265,7 @@ request = listen() # this is the method you made to get the read requests posted
 
 uuid = StarkInfra.DynamicBrcode.verify!(
   uuid: request.url.get_parameter("uuid"),
-  signature: request.headers["Digital-Signature"]
+  signature: request.headers["digital-signature"]  # Plug delivers header names in lowercase
 )
 
 invoice = get_my_invoice(uuid) # you should implement this method to get the information of the BR code from its uuid
@@ -3562,12 +3562,19 @@ StarkInfra.Webhook.delete!("6178044066660352")
 It's easy to process events delivered to your Webhook endpoint.
 Remember to pass the signature header so the SDK can make sure it was StarkInfra that sent you the event.
 
+In the HTTP/2 protocol, header names always arrive in lowercase
+(RFC 9113 §8.2.1). Therefore, the signature header appears as
+`digital-signature` instead of `Digital-Signature`. When looking it up, do not
+distinguish between uppercase and lowercase letters, as in the example below;
+otherwise, your endpoint may reject valid events for considering the signature
+missing.
+
 ```elixir
 response = listen()  # this is the function you made to get the events posted to your webhook
 
 {event, _cache_pid} = StarkInfra.Event.parse!(
   content: response.content,
-  signature: response.headers["Digital-Signature"]
+  signature: response.headers["digital-signature"]  # Plug delivers header names in lowercase
 ) |> IO.inspect
 ```
 
@@ -3580,7 +3587,7 @@ and automatically refresh it if an inconsistency is found between the content, s
 ```elixir
 {event, _cache_pid} = StarkInfra.Event.parse!(
   content: response.content,
-  signature: response.headers["Digital-Signature"],
+  signature: response.headers["digital-signature"],  # Plug delivers header names in lowercase
   cache_pid: cache_pid
 ) |> IO.inspect
 ```
