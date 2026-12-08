@@ -99,6 +99,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - BusinessAccountRequest.Log sub-resource
 - CreditSigner resource
 ### Changed
+- signature verification tries the cached newest Stark public key, then fetches up to 10 keys once and tries each of them. Only the newest key is cached, so a key the API no longer lists is rejected
 - holder_name, holder_tax_id and holder_external_id are no longer enforced keys of the IssuingCard struct, so a physical card can be created without a holder
 - IssuingBin resource to IssuingProduct
 - settlement parameter to funding_type and client parameter to holder_type of IssuingProduct
