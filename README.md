@@ -85,6 +85,7 @@ This SDK version is compatible with the Stark Infra API v2.
   - [Webhook Events](#webhook-events):
     - [WebhookEvents](#process-webhook-events): Manage Webhook events
     - [WebhookEventAttempts](#query-failed-webhook-event-delivery-attempts-information): Query failed webhook event deliveries
+    - [PublicKeys](#query-stark-infra-public-keys): Public keys used by Stark Infra to sign its responses
 - [Handling errors](#handling-errors)
 - [Help and Feedback](#help-and-feedback)
 
@@ -3655,6 +3656,14 @@ To retrieve information on a single attempt, use the following function:
 ```elixir
 StarkInfra.Event.Attempt.get("1616161616161616")
 |> IO.inspect
+```
+
+### Query Stark Infra public keys
+
+You can query the public keys Stark Infra uses to sign its responses, such as webhook messages. They are ordered from newest to oldest, and the most recent one is the key currently in use by the API.
+
+```elixir
+public_keys = StarkInfra.PublicKey.query!(limit: 1) |> Enum.to_list() |> IO.inspect
 ```
 
 # Handling errors
