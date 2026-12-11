@@ -332,7 +332,7 @@ defmodule StarkInfra.PixRequest do
 
   ## Parameters (required):
     - `:content` [string]: response content from request received at user endpoint (not parsed)
-    - `:signature` [string]: base-64 digital signature received at response header "Digital-Signature"
+    - `:signature` [string]: base-64 digital signature received at response header "digital-signature"
 
   ## Options:
     - `cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
