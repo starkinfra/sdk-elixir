@@ -42,7 +42,7 @@ defmodule StarkInfra.Utils.Parse do
       parameters |> Check.enforced_keys([:content, :signature]),
       %{cache_pid: nil, user: nil}
     )
-    parse(parameters.user, parameters.content, parameters.signature, parameters.cache_pid, parameters.resource_maker, parameters.key, 0)
+    parse(parameters.user, parameters.content, parameters.signature, parameters.cache_pid, parameters.resource_maker, parameters.key)
   end
 
   @doc """
@@ -93,7 +93,7 @@ defmodule StarkInfra.Utils.Parse do
       parameters |> Check.enforced_keys([:content, :signature]),
       %{cache_pid: nil, user: nil}
     )
-    verify_content(parameters.user, parameters.content, parameters.signature, parameters.cache_pid, 0)
+    verify_content(parameters.user, parameters.content, parameters.signature, parameters.cache_pid)
   end
 
   @doc """
@@ -112,37 +112,65 @@ defmodule StarkInfra.Utils.Parse do
     end
   end
 
-  defp verify_content(user, content, signature, cache_pid, counter) when is_nil(cache_pid) do
-    {:ok, new_cache_pid} = Agent.start_link(fn -> %{} end)
-    verify_content(user, content, signature, new_cache_pid, counter)
+  defp verify_content(user, content, signature, cache_pid) when is_nil(cache_pid) do
+    # verify never hands the cache back, so it is stopped on success too.
+    with_new_cache(fn new_cache_pid ->
+      try do
+        verify_content(user, content, signature, new_cache_pid)
+      after
+        stop_cache(new_cache_pid)
+      end
+    end)
   end
 
-  defp verify_content(user, content, signature, cache_pid, counter) do
-    case verify_signature(user, content, signature, cache_pid, counter) do
-      {:ok, true} ->
-        {:ok, content}
-
-      {:ok, false} ->
-        verify_content(user, content, signature, cache_pid |> update_public_key(nil), counter + 1)
-
+  defp verify_content(user, content, signature, cache_pid) do
+    case verify_signature(user, content, signature, cache_pid) do
+      {:ok, true} -> {:ok, content}
+      {:ok, false} -> {:error, [invalid_signature_error()]}
       {:error, errors} -> {:error, errors}
     end
   end
 
-  defp parse(user, content, signature, cache_pid, resource_maker, key, counter) when is_nil(cache_pid) do
-    {:ok, new_cache_pid} = Agent.start_link(fn -> %{} end)
-    parse(user, content, signature, new_cache_pid, resource_maker, key, counter)
+  defp parse(user, content, signature, cache_pid, resource_maker, key) when is_nil(cache_pid) do
+    with_new_cache(fn new_cache_pid -> parse(user, content, signature, new_cache_pid, resource_maker, key) end)
   end
 
-  defp parse(user, content, signature, cache_pid, resource_maker, key, counter) do
-    case verify_signature(user, content, signature, cache_pid, counter) do
-      {:ok, true} ->
-        {:ok, {content |> parse_content(resource_maker, key), cache_pid}}
-
-      {:ok, false} ->
-        parse(user, content, signature, cache_pid |> update_public_key(nil), resource_maker, key, counter + 1)
-
+  defp parse(user, content, signature, cache_pid, resource_maker, key) do
+    case verify_signature(user, content, signature, cache_pid) do
+      {:ok, true} -> {:ok, {content |> parse_content(resource_maker, key), cache_pid}}
+      {:ok, false} -> {:error, [invalid_signature_error()]}
       {:error, errors} -> {:error, errors}
+    end
+  end
+
+  # A new cache nobody owns (error result or exception) is stopped; unlinked first so a trapping caller gets no :EXIT.
+  defp with_new_cache(fun) do
+    {:ok, cache_pid} = Agent.start_link(fn -> %{} end)
+
+    try do
+      fun.(cache_pid) |> stop_cache_on_error(cache_pid)
+    catch
+      kind, reason ->
+        stop_cache(cache_pid)
+        :erlang.raise(kind, reason, __STACKTRACE__)
+    end
+  end
+
+  defp stop_cache_on_error({:error, _errors} = error, cache_pid) do
+    stop_cache(cache_pid)
+    error
+  end
+
+  defp stop_cache_on_error(result, _cache_pid), do: result
+
+  defp stop_cache(cache_pid) do
+    Process.unlink(cache_pid)
+
+    # A dead Agent must not hide the original exception with a :noproc exit.
+    try do
+      Agent.stop(cache_pid)
+    catch
+      :exit, _reason -> :ok
     end
   end
 
@@ -160,102 +188,106 @@ defmodule StarkInfra.Utils.Parse do
     )
   end
 
-  defp verify_signature(_user, _content, _signature_base_64, _cache_pid, counter)
-      when counter > 1 do
-    {
-    :error,
-      [
-        %Error{
-          code: "invalidSignature",
-          message: "The provided signature and content do not match the Stark Infra public key"
-        }
-      ]
+  defp invalid_signature_error() do
+    %Error{
+      code: "invalidSignature",
+      message: "The provided signature and content do not match the Stark Infra public key"
     }
   end
 
-  defp verify_signature(user, content, signature_base_64, cache_pid, counter)
-      when is_binary(signature_base_64) and counter <= 1 do
-    try do
-      signature_base_64 |> Signature.fromBase64!()
-    rescue
-      _error -> {
-        :error,
-        [
-          %Error{
-            code: "invalidSignature",
-            message: "The provided signature is not valid"
-          }
-        ]
-      }
-    else
-    signature -> verify_signature(
-      user,
-      content,
-      signature,
-      cache_pid,
-      counter
-    )
+  # A missing signature is refused like a malformed one, before any request.
+  defp verify_signature(user, content, signature_base_64, cache_pid) do
+    case parse_signature(signature_base_64) do
+      {:ok, signature} -> verify_with_keys(user, content, signature, cache_pid)
+      :error -> {:error, [%Error{code: "invalidSignature", message: "The provided signature is not valid"}]}
     end
   end
 
-  # a missing Digital-Signature header must be refused like any other invalid signature,
-  # not reach Ecdsa.verify? and raise
-  defp verify_signature(_user, _content, signature, _cache_pid, _counter) when is_nil(signature) do
-    {
-      :error,
-      [
-        %Error{
-          code: "invalidSignature",
-          message: "The provided signature is not valid"
-        }
-      ]
-    }
-  end
-
-  defp verify_signature(user, content, signature, cache_pid, _counter) do
-    case get_StarkInfra_public_key(user, cache_pid) do
-    {:ok, public_key} ->
-      {
-      :ok,
-      (fn p ->
-        Ecdsa.verify?(
-          content,
-          signature,
-          p |> PublicKey.fromPem!()
-        )
-      end).(public_key)
-      }
-
-    {:error, errors} ->
-      {:error, errors}
+  defp verify_with_keys(user, content, signature, cache_pid) do
+    case cached_key_valid?(content, signature, cache_pid) do
+      true -> {:ok, true}
+      false -> verify_with_listed_keys(user, content, signature, cache_pid)
     end
   end
 
-  defp get_StarkInfra_public_key(user, cache_pid) do
-    get_public_key(cache_pid) |> fill_public_key(user, cache_pid)
+  defp cached_key_valid?(content, signature, cache_pid) do
+    case get_public_key(cache_pid) do
+      nil -> false
+      pem -> signature_valid?(content, signature, pem)
+    end
   end
 
-  defp fill_public_key(public_key, user, cache_pid) when is_nil(public_key) do
-    case Request.fetch(:get, "public-key", query: %{limit: 1}, user: user) do
-      {:ok, response} -> {:ok, response |> extract_public_key(cache_pid)}
+  defp verify_with_listed_keys(user, content, signature, cache_pid) do
+    case fetch_public_keys(user, cache_pid) do
+      {:ok, public_keys} -> {:ok, Enum.any?(public_keys, &signature_valid?(content, signature, &1))}
       {:error, errors} -> {:error, errors}
     end
   end
 
-  defp fill_public_key(public_key, _user, _cache_pid) do
-    {:ok, public_key}
+  defp signature_valid?(content, signature, pem) do
+    case parse_public_key(pem) do
+      {:ok, public_key} -> Ecdsa.verify?(content, signature, public_key)
+      :error -> false
+    end
   end
 
-  defp extract_public_key(response, cache_pid) do
-    public_key =
-    JSON.decode!(response)["publicKeys"]
-    |> hd
-    |> (fn x -> x["content"] end).()
-
-    update_public_key(cache_pid, public_key)
-
-    public_key
+  defp usable_public_key?(pem) do
+    parse_public_key(pem) != :error
   end
+
+  # starkbank_ecdsa signals malformed DER with a throw or one of these exceptions, depending on the bytes.
+  defp parse_signature(base_64) do
+    {:ok, Signature.fromBase64!(base_64)}
+  rescue
+    _error in [RuntimeError, ArgumentError, FunctionClauseError, MatchError, CaseClauseError, SystemLimitError] ->
+      :error
+  catch
+    :throw, _reason -> :error
+  end
+
+  # Same failures as parse_signature/1. P-256 keys are readable but never verify a Stark signature: unusable.
+  defp parse_public_key(pem) do
+    case PublicKey.fromPem!(pem) do
+      %{curve: %{name: :secp256k1}} = public_key -> {:ok, public_key}
+      _other_curve -> :error
+    end
+  rescue
+    _error in [RuntimeError, ArgumentError, FunctionClauseError, MatchError, CaseClauseError, SystemLimitError] ->
+      :error
+  catch
+    :throw, _reason -> :error
+  end
+
+  # Only the first usable key is cached and a list without one empties the cache, so an older key is trusted
+  # only while /public-key lists it. A failed request keeps the cache.
+  defp fetch_public_keys(user, cache_pid) do
+    case Request.fetch(:get, "public-key", query: %{limit: 10}, user: user) do
+      {:ok, response} -> response |> extract_public_keys(cache_pid)
+      {:error, errors} -> {:error, errors}
+    end
+  end
+
+  defp extract_public_keys(response, cache_pid) do
+    case Jason.decode(response) do
+      {:ok, %{"publicKeys" => listed}} when is_list(listed) ->
+        public_keys = Enum.map(listed, &public_key_content/1)
+        update_public_key(cache_pid, Enum.find(public_keys, &usable_public_key?/1))
+        {:ok, public_keys}
+
+      _unexpected ->
+        {:error,
+         [
+           %Error{
+             code: "unknownError",
+             message: "Unexpected response from /public-key"
+           }
+         ]}
+    end
+  end
+
+  defp public_key_content(%{"content" => content}), do: content
+
+  defp public_key_content(_item), do: nil
 
   defp get_public_key(cache_pid) do
     Agent.get(cache_pid, fn map -> Map.get(map, :StarkInfra_public_key) end)

@@ -99,6 +99,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - BusinessAccountRequest.Log sub-resource
 - CreditSigner resource
 ### Changed
+- signature verification tries the cached Stark public key first, then fetches up to 10 keys (limit=10) in at most one request and tries each of them. Only the first usable key of the list is cached, so a key the API no longer lists keeps verifying from the cache until a verification fails and the list is fetched again
 - holder_name, holder_tax_id and holder_external_id are no longer enforced keys of the IssuingCard struct, so a physical card can be created without a holder
 - IssuingBin resource to IssuingProduct
 - settlement parameter to funding_type and client parameter to holder_type of IssuingProduct
@@ -118,6 +119,9 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - nominal_amount required by CreditNote struct, which prevented creating a CreditNote with only amount
 - IssuingPurchase.response! sending amount 0, an empty reason and empty tags when they were not given
 - missing uppercase X in the random characters of BacenId, EndToEndId, ReturnId and PixSubscriptionBacenId
+- signature verification crashing on a signature that is well-formed DER of the wrong structure or holds a negative INTEGER, which now returns invalidSignature without any request, and on a listed public key it cannot read (wrong structure, RSA, Ed25519, an enormous EC point), which is now skipped. A listed P-256 key is skipped too and never cached
+- an unexpected /public-key response with status 200 returns an unknownError with a fixed message and no response body; a failed request keeps the cached key, and a list with no usable key empties it
+- the cache Agent that verify starts without a cache_pid is now stopped in every outcome, and the one parse and parse_and_verify start is stopped when the verification fails or raises
 ### Removed
 - IssuingAuthorization resource
 - category parameter of IssuingProduct resource
