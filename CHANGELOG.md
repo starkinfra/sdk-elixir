@@ -12,6 +12,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PATCH version when backwards compatible bug **fixes** are implemented.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-11
 ### Added
 - PublicKey resource with query, query!, page and page! functions
 - template_replacements parameter to CreditNote, as a CreditNote.TemplateReplacements struct or a map
