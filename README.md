@@ -116,7 +116,7 @@ To install the package with mix, add this to your deps and run `mix deps.get`:
 ```elixir
 def deps do
   [
-  {:starkinfra, "~> 0.3.0"}
+  {:starkinfra, "~> 0.4.0"}
   ]
 end
 ```
