@@ -6,5 +6,5 @@
   "makeup_elixir": {:hex, :makeup_elixir, "0.16.0", "f8c570a0d33f8039513fbccaf7108c5d750f47d8defd44088371191b76492b0b", [:mix], [{:makeup, "~> 1.0", [hex: :makeup, repo: "hexpm", optional: false]}, {:nimble_parsec, "~> 1.2.3", [hex: :nimble_parsec, repo: "hexpm", optional: false]}], "hexpm", "28b2cbdc13960a46ae9a8858c4bebdec3c9a6d7b4b9e7f4ed1502f8159f338e7"},
   "makeup_erlang": {:hex, :makeup_erlang, "0.1.1", "3fcb7f09eb9d98dc4d208f49cc955a34218fc41ff6b84df7c75b3e6e533cc65f", [:mix], [{:makeup, "~> 1.0", [hex: :makeup, repo: "hexpm", optional: false]}], "hexpm", "174d0809e98a4ef0b3309256cbf97101c6ec01c4ab0b23e926a9e17df2077cbb"},
   "nimble_parsec": {:hex, :nimble_parsec, "1.2.3", "244836e6e3f1200c7f30cb56733fd808744eca61fd182f731eac4af635cc6d0b", [:mix], [], "hexpm", "c8d789e39b9131acf7b99291e93dae60ab48ef14a7ee9d58c6964f59efb570b0"},
-  "starkbank_ecdsa": {:hex, :starkbank_ecdsa, "1.1.0", "4f5a700ef25dd4c8525d5aa9806ed36f63642cc74d9df606f6e5927b653a664b", [:mix], [], "hexpm", "c1677a9dcbf36fbd76bc1befae593514b3161ba49a4d22a83417014a41f64bf9"},
+  "starkbank_ecdsa": {:hex, :starkbank_ecdsa, "2.0.0", "4e1902b34b863640c72eea2eea5e192b00b07cd437bcd90a05371ed9d32df98f", [:mix], [], "hexpm", "b150ec81a305d52a442d4f2f2125153d5d56b2707b6017a6b6d180b7a5642346"},
 }

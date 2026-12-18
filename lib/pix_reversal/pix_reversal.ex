@@ -335,7 +335,7 @@ defmodule StarkInfra.PixReversal do
         options |> Check.enforced_keys([:content, :signature]),
         %{cache_pid: nil, user: nil}
       )
-    Parse.parse_and_verify(
+    Parse.parse_and_verify!(
       content: content,
       signature: signature,
       cache_pid: cache_pid,
