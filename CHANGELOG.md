@@ -14,6 +14,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ## [Unreleased]
 ### Changed
 - starkbank_ecdsa to v2.0.0 (P-256 and P-384 support, hedged RFC 6979 nonces and low-S signatures; secp256k1 keys keep working as before)
+### Fixed
+- Event.parse! and PixReversal.parse!, which returned the {:ok, {resource, cache_pid}} tuple of parse() instead of {resource, cache_pid}
 
 ## [0.3.0] - 2026-12-15
 ### Added
