@@ -5,6 +5,7 @@ defmodule StarkInfra.PixDispute do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.PixDispute.Transaction
 
@@ -77,14 +78,14 @@ defmodule StarkInfra.PixDispute do
     - `:disputes` [list of PixDispute structs]: list of PixDispute structs to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixDispute structs with updated attributes
   """
   @spec create(
     [PixDispute.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixDispute.t()]} |
     {:error, [Error.t()]}
@@ -101,7 +102,7 @@ defmodule StarkInfra.PixDispute do
   """
   @spec create!(
     [PixDispute.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(disputes, options \\ []) do
     Rest.post!(
@@ -118,14 +119,14 @@ defmodule StarkInfra.PixDispute do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixDispute struct with updated attributes
   """
   @spec get(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixDispute.t()} |
     {:error, [Error.t()]}
@@ -142,7 +143,7 @@ defmodule StarkInfra.PixDispute do
   """
   @spec get!(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -164,7 +165,7 @@ defmodule StarkInfra.PixDispute do
     - `:bacen_id` [string, default nil]: Central Bank's unique dispute id to filter retrieved objects. ex: "817fc523-9e9d-40ab-9e53-dacb71454a05"
     - `:reference_ids` [list of strings, default nil]: list of end_to_end_ids of the reported transactions to filter retrieved objects. ex: ["E20018183202201201450u34sDjD7334"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved objects. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixDispute structs with updated attributes
@@ -178,7 +179,7 @@ defmodule StarkInfra.PixDispute do
     bacen_id: binary,
     reference_ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [PixDispute.t()]}} |
     {:error, [Error.t()]} |
@@ -204,7 +205,7 @@ defmodule StarkInfra.PixDispute do
     bacen_id: binary,
     reference_ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -227,7 +228,7 @@ defmodule StarkInfra.PixDispute do
     - `:bacen_id` [string, default nil]: Central Bank's unique dispute id to filter retrieved objects. ex: "817fc523-9e9d-40ab-9e53-dacb71454a05"
     - `:reference_ids` [list of strings, default nil]: list of end_to_end_ids of the reported transactions to filter retrieved objects. ex: ["E20018183202201201450u34sDjD7334"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved objects. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixDispute structs with updated attributes
@@ -243,7 +244,7 @@ defmodule StarkInfra.PixDispute do
     bacen_id: binary,
     reference_ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixDispute.t()]}} |
     {:error, [Error.t()]}
@@ -267,7 +268,7 @@ defmodule StarkInfra.PixDispute do
     bacen_id: binary,
     reference_ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -283,14 +284,14 @@ defmodule StarkInfra.PixDispute do
     - `:id` [string]: PixDispute unique id. ex: "6306109539221504"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled PixDispute struct
   """
   @spec cancel(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixDispute.t()} |
     {:error, [Error.t()]}
@@ -307,7 +308,7 @@ defmodule StarkInfra.PixDispute do
   """
   @spec cancel!(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

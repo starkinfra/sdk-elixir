@@ -4,6 +4,7 @@ defmodule StarkInfra.PixKeyHolmes do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -52,14 +53,14 @@ defmodule StarkInfra.PixKeyHolmes do
     - `:holmes` [list of PixKeyHolmes]: list of PixKeyHolmes structs to be created in the API. You can send up to 100 PixKeyHolmes structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixKeyHolmes structs with updated attributes
   """
   @spec create(
     holmes: [PixKeyHolmes.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixKeyHolmes.t()]} |
     {:error, Error.t()}
@@ -76,7 +77,7 @@ defmodule StarkInfra.PixKeyHolmes do
   """
   @spec create!(
     holmes: [PixKeyHolmes.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(holmes, options \\ []) do
     Rest.post!(
@@ -93,14 +94,14 @@ defmodule StarkInfra.PixKeyHolmes do
     - `:id` [string]: struct unique id. ex: "5656565656565656".
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixKeyHolmes struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixKeyHolmes.t()} |
     {:error, Error.t()}
@@ -117,7 +118,7 @@ defmodule StarkInfra.PixKeyHolmes do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -137,7 +138,7 @@ defmodule StarkInfra.PixKeyHolmes do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. Options: ["solving", "solved"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["employees", "monthly"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixKeyHolmes structs with updated attributes
@@ -149,7 +150,7 @@ defmodule StarkInfra.PixKeyHolmes do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixKeyHolmes.t()]} |
     {:error, Error.t()}
@@ -170,7 +171,7 @@ defmodule StarkInfra.PixKeyHolmes do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -191,7 +192,7 @@ defmodule StarkInfra.PixKeyHolmes do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. Options: ["solving", "solved"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["employees", "monthly"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixKeyHolmes structs with updated attributes
@@ -205,7 +206,7 @@ defmodule StarkInfra.PixKeyHolmes do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixKeyHolmes.t()]}} |
     {:error, Error.t()}
@@ -227,7 +228,7 @@ defmodule StarkInfra.PixKeyHolmes do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

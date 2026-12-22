@@ -4,6 +4,7 @@ defmodule StarkInfra.CreditSigner do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -44,14 +45,14 @@ defmodule StarkInfra.CreditSigner do
     - `:id` [string]: CreditSigner unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - CreditSigner struct with updated attributes
   """
   @spec resend_token(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, CreditSigner.t()} |
     {:error, [Error.t()]}
@@ -64,7 +65,7 @@ defmodule StarkInfra.CreditSigner do
   """
   @spec resend_token!(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: CreditSigner.t()
   def resend_token!(id, options \\ []) do
     Rest.patch_id!(resource(), id, Keyword.merge(options, is_sent: false))

@@ -4,6 +4,7 @@ defmodule StarkInfra.PixChargeback do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -88,14 +89,14 @@ defmodule StarkInfra.PixChargeback do
     - `:chargebacks` [list of PixChargeback]: list of PixChargeback structs to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixChargeback structs with updated attributes
   """
   @spec create(
     chargebacks: [PixChargeback.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixChargeback.t()]} |
     {:error, Error.t()}
@@ -112,7 +113,7 @@ defmodule StarkInfra.PixChargeback do
   """
   @spec create!(
     chargebacks: [PixChargeback.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(chargebacks, options \\ []) do
     Rest.post!(
@@ -129,14 +130,14 @@ defmodule StarkInfra.PixChargeback do
     - `:id` [string]: struct unique id. ex: "5656565656565656".
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixChargeback struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixChargeback.t()} |
     {:error, Error.t()}
@@ -153,7 +154,7 @@ defmodule StarkInfra.PixChargeback do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -176,7 +177,7 @@ defmodule StarkInfra.PixChargeback do
     - `:reference_ids` [list of strings, default nil]: list of end_to_end_ids or return_ids of the reversed transactions to filter retrieved objects. Max = 30. ex: ["E20018183202201201450u34sDjD7334"]
     - `:flow` [string, default nil]: direction of the Pix Chargeback. Options: "in" for received chargebacks, "out" for chargebacks you requested
     - `:tags` [list of strings, default nil]: filter for tags of retrieved objects. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixChargeback structs with updated attributes
@@ -191,7 +192,7 @@ defmodule StarkInfra.PixChargeback do
     reference_ids: [binary],
     flow: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixChargeback.t()]} |
     {:error, Error.t()}
@@ -215,7 +216,7 @@ defmodule StarkInfra.PixChargeback do
     reference_ids: [binary],
     flow: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -238,7 +239,7 @@ defmodule StarkInfra.PixChargeback do
     - `:reference_ids` [list of strings, default nil]: list of end_to_end_ids or return_ids of the reversed transactions to filter retrieved objects. Max = 30. ex: ["E20018183202201201450u34sDjD7334"]
     - `:flow` [string, default nil]: direction of the Pix Chargeback. Options: "in" for received chargebacks, "out" for chargebacks you requested
     - `:tags` [list of strings, default nil]: filter for tags of retrieved objects. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixChargeback structs with updated attributes
@@ -255,7 +256,7 @@ defmodule StarkInfra.PixChargeback do
     reference_ids: [binary],
     flow: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixChargeback.t()]}} |
     {:error, Error.t()}
@@ -280,7 +281,7 @@ defmodule StarkInfra.PixChargeback do
     reference_ids: [binary],
     flow: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -302,7 +303,7 @@ defmodule StarkInfra.PixChargeback do
 
   ## Parameters (optional):
     - `analysis` [string, default nil]: description of the analysis that led to the result.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixChargeback with updated attributes
@@ -313,7 +314,7 @@ defmodule StarkInfra.PixChargeback do
     rejection_reason: binary,
     reversal_reference_id: binary,
     analysis: binary,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, Workspace.t()} |
     {:error, [%Error{}]}
@@ -335,7 +336,7 @@ defmodule StarkInfra.PixChargeback do
     rejection_reason: binary,
     reversal_reference_id: binary,
     analysis: binary,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: any
   def update!(id, result, parameters \\ []) do
     parameters = [result: result] ++ parameters
@@ -353,14 +354,14 @@ defmodule StarkInfra.PixChargeback do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled PixChargeback struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixChargeback.t()} |
     {:error, Error.t()}
@@ -377,7 +378,7 @@ defmodule StarkInfra.PixChargeback do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

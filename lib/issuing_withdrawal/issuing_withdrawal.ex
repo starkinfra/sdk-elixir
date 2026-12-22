@@ -5,6 +5,7 @@ defmodule StarkInfra.IssuingWithdrawal do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
 
   @moduledoc """
     # IssuingWithdrawal struct
@@ -54,14 +55,14 @@ defmodule StarkInfra.IssuingWithdrawal do
     - `:withdrawal` [IssuingWithdrawal struct]: IssuingWithdrawal struct to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingWithdrawal struct with updated attributes
   """
   @spec create(
     withdrawal: IssuingWithdrawal.t(),
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) ::
     {:ok, IssuingWithdrawal.t()} |
     {:error, [Error.t()]}
@@ -78,7 +79,7 @@ defmodule StarkInfra.IssuingWithdrawal do
   """
   @spec create!(
     withdrawal: IssuingWithdrawal.t(),
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) :: any
   def create!(withdrawal, options \\ []) do
     Rest.post_single!(
@@ -95,14 +96,14 @@ defmodule StarkInfra.IssuingWithdrawal do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingWithdrawal struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) ::
     {:ok, [IssuingWithdrawal.t()]} |
     {:error, [Error.t()]}
@@ -119,7 +120,7 @@ defmodule StarkInfra.IssuingWithdrawal do
   """
   @spec get!(
     id: binary,
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -138,7 +139,7 @@ defmodule StarkInfra.IssuingWithdrawal do
     - `:after` [Date or string, default nil]: date filter for structs created only after specified date. ex: ~D[2020-03-25]
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingWithdrawals structs with updated attributes
@@ -149,7 +150,7 @@ defmodule StarkInfra.IssuingWithdrawal do
     after: Date.t() | binary,
     before: Date.t() | binary,
     tags: [binary],
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) ::
     {:ok, [IssuingWithdrawal.t()]} |
     {:error, [Error.t()]}
@@ -169,7 +170,7 @@ defmodule StarkInfra.IssuingWithdrawal do
     after: Date.t() | binary,
     before: Date.t() | binary,
     tags: [binary],
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -187,7 +188,7 @@ defmodule StarkInfra.IssuingWithdrawal do
     - `:after` [Date or string, default nil]: date filter for structs created only after specified date. ex: ~D[2020-03-25]
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingWithdrawal structs with updated attributes
@@ -199,7 +200,7 @@ defmodule StarkInfra.IssuingWithdrawal do
     after: Date.t() | binary,
     before: Date.t() | binary,
     tags: [binary],
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) ::
     {:ok, [IssuingWithdrawal.t()], binary} |
     {:error, [Error.t()]}
@@ -219,7 +220,7 @@ defmodule StarkInfra.IssuingWithdrawal do
     after: Date.t() | binary,
     before: Date.t() | binary,
     tags: [binary],
-    user: (Organization.t() | Project.t()) | nil
+    user: (Organization.t() | Project.t() | ApiClient.t()) | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

@@ -4,6 +4,7 @@ defmodule StarkInfra.CreditPreview do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.CreditPreview.CreditNotePreview
 
@@ -40,14 +41,14 @@ defmodule StarkInfra.CreditPreview do
     - `:previews` [list of CreditPreview structs]: list of CreditPreview structs to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of CreditPreview structs with updated attributes
   """
   @spec create(
     [CreditPreview.t() | map],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [CreditPreview.t()]} |
     {:error, [Error.t()]}
@@ -64,7 +65,7 @@ defmodule StarkInfra.CreditPreview do
   """
   @spec create!(
     [CreditPreview.t() | map],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(previews, options \\ []) do
     Rest.post!(

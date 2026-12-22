@@ -5,6 +5,7 @@ defmodule StarkInfra.Event do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.Utils.Parse
   alias StarkInfra.CreditNote.Log, as: CreditNote
@@ -54,12 +55,12 @@ defmodule StarkInfra.Event do
     - `id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Event struct with updated attributes
   """
-  @spec get(binary, user: Project.t() | Organization.t() | nil) :: {:ok, Event.t()} | {:error, [%Error{}]}
+  @spec get(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: {:ok, Event.t()} | {:error, [%Error{}]}
   def get(id, options \\ []) do
     Rest.get_id(resource(), id, options)
   end
@@ -67,7 +68,7 @@ defmodule StarkInfra.Event do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, user: Project.t() | Organization.t() | nil) :: Event.t()
+  @spec get!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: Event.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -80,7 +81,7 @@ defmodule StarkInfra.Event do
     - `:after` [Date or string, default nil]: date filter for structs created only after specified date. ex: ~D[2020-03-25]
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:is_delivered` [bool, default nil]: filter successfully delivered events. ex: true or false
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of Event structs with updated attributes
@@ -90,7 +91,7 @@ defmodule StarkInfra.Event do
     after: Date.t() | binary,
     before: Date.t() | binary,
     is_delivered: boolean,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     ({:cont, {:ok, [Event.t()]}} |
     {:error, [Error.t()]} |
@@ -109,7 +110,7 @@ defmodule StarkInfra.Event do
     after: Date.t() | binary,
     before: Date.t() | binary,
     is_delivered: boolean,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     ({:cont, [Event.t()]} |
     {:halt, any} |
@@ -129,7 +130,7 @@ defmodule StarkInfra.Event do
     - `:after` [Date or string, default nil]: date filter for structs created only after specified date. ex: ~D[2020-03-25]
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:is_delivered` [bool, default nil]: filter successfully delivered events. ex: true or false
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of Event structs with updated attributes and cursor to retrieve the next page of Event structs
@@ -140,7 +141,7 @@ defmodule StarkInfra.Event do
     after: Date.t() | binary,
     before: Date.t() | binary,
     is_delivered: boolean,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, {binary, [Event.t()]}} |
     {:error, [%Error{}]}
@@ -157,7 +158,7 @@ defmodule StarkInfra.Event do
     after: Date.t() | binary,
     before: Date.t() | binary,
     is_delivered: boolean,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: [Event.t()]
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)
@@ -171,12 +172,12 @@ defmodule StarkInfra.Event do
     - `id` [string]: Event unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - deleted Event struct
   """
-  @spec delete(binary, user: Project.t() | Organization.t() | nil) :: {:ok, Event.t()} | {:error, [%Error{}]}
+  @spec delete(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: {:ok, Event.t()} | {:error, [%Error{}]}
   def delete(id, options \\ []) do
     Rest.delete_id(resource(), id, options)
   end
@@ -184,7 +185,7 @@ defmodule StarkInfra.Event do
   @doc """
   Same as delete(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec delete!(binary, user: Project.t() | Organization.t() | nil) :: Event.t()
+  @spec delete!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: Event.t()
   def delete!(id, options \\ []) do
     Rest.delete_id!(resource(), id, options)
   end
@@ -198,7 +199,7 @@ defmodule StarkInfra.Event do
     - `:is_delivered` [bool]: If true and event hasn't been delivered already, event will be set as delivered. ex: true
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target Event with updated attributes
@@ -206,7 +207,7 @@ defmodule StarkInfra.Event do
   @spec update(
     binary,
     is_delivered: bool,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Event.t()} |
     {:error, [%Error{}]}
@@ -220,7 +221,7 @@ defmodule StarkInfra.Event do
   @spec update!(
     binary,
     is_delivered: bool,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: Event.t()
   def update!(id, parameters \\ []) do
     Rest.patch_id!(resource(), id, parameters |> Check.enforced_keys([:is_delivered]) |> Enum.into(%{}))
@@ -237,7 +238,7 @@ defmodule StarkInfra.Event do
 
   ## Options:
     - `cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Parsed Resource object
@@ -246,7 +247,7 @@ defmodule StarkInfra.Event do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   )::
     {:ok, Event.t()} |
     {:error, [error: Error.t()]}
@@ -273,7 +274,7 @@ defmodule StarkInfra.Event do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ):: any
   def parse!(options \\ []) do
     %{content: content, signature: signature, cache_pid: cache_pid, user: user} =

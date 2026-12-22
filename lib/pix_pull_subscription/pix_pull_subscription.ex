@@ -5,6 +5,7 @@ defmodule StarkInfra.PixPullSubscription do
   alias StarkInfra.Utils.Parse
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -117,14 +118,14 @@ defmodule StarkInfra.PixPullSubscription do
     - `:subscriptions` [list of PixPullSubscription structs]: list of 1 to 100 PixPullSubscription structs to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixPullSubscription structs with updated attributes
   """
   @spec create(
     [PixPullSubscription.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixPullSubscription.t()]} |
     {:error, [error: Error.t()]}
@@ -141,7 +142,7 @@ defmodule StarkInfra.PixPullSubscription do
   """
   @spec create!(
     [PixPullSubscription.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(subscriptions, options \\ []) do
     Rest.post!(
@@ -158,14 +159,14 @@ defmodule StarkInfra.PixPullSubscription do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixPullSubscription struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixPullSubscription.t()} |
     {:error, [error: Error.t()]}
@@ -182,7 +183,7 @@ defmodule StarkInfra.PixPullSubscription do
   """
   @spec get!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -203,7 +204,7 @@ defmodule StarkInfra.PixPullSubscription do
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:flows` [list of strings, default nil]: direction of money flow to filter retrieved structs. Options: "in", "out".
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixPullSubscription structs with updated attributes
@@ -216,7 +217,7 @@ defmodule StarkInfra.PixPullSubscription do
     tags: [binary],
     ids: [binary],
     flows: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixPullSubscription.t()]} |
     {:error, [error: Error.t()]}
@@ -238,7 +239,7 @@ defmodule StarkInfra.PixPullSubscription do
     tags: [binary],
     ids: [binary],
     flows: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -260,7 +261,7 @@ defmodule StarkInfra.PixPullSubscription do
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:flows` [list of strings, default nil]: direction of money flow to filter retrieved structs. Options: "in", "out".
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixPullSubscription structs with updated attributes
@@ -275,7 +276,7 @@ defmodule StarkInfra.PixPullSubscription do
     tags: [binary],
     ids: [binary],
     flows: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixPullSubscription.t()]}} |
     {:error, [error: Error.t()]}
@@ -298,7 +299,7 @@ defmodule StarkInfra.PixPullSubscription do
     tags: [binary],
     ids: [binary],
     flows: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -325,7 +326,7 @@ defmodule StarkInfra.PixPullSubscription do
     - `:due` [DateTime, Date or string, default nil]: new due date for the sender's answer.
     - `:pull_retry_limit` [integer, default nil]: new max number of retries.
     - `:tags` [list of strings, default nil]: new list of tags.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixPullSubscription struct with updated attributes
@@ -340,7 +341,7 @@ defmodule StarkInfra.PixPullSubscription do
     due: Date.t() | DateTime.t() | binary,
     pull_retry_limit: integer,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixPullSubscription.t()} |
     {:error, [error: Error.t()]}
@@ -366,7 +367,7 @@ defmodule StarkInfra.PixPullSubscription do
     due: Date.t() | DateTime.t() | binary,
     pull_retry_limit: integer,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, status, parameters \\ []) do
     parameters = [status: status] ++ parameters
@@ -386,7 +387,7 @@ defmodule StarkInfra.PixPullSubscription do
 
   ## Parameters (optional):
     - `:reason` [string, default nil]: reason why the PixPullSubscription is being canceled. As receiver: "accountClosed", "receiverOrganizationClosed", "receiverInternalError", "fraud", "receiverUserRequested", "paymentNotFound". As sender: "accountClosed", "senderDeceased", "fraud", "senderUserRequested", "paymentNotFound".
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled PixPullSubscription struct
@@ -394,7 +395,7 @@ defmodule StarkInfra.PixPullSubscription do
   @spec cancel(
     id: binary,
     reason: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixPullSubscription.t()} |
     {:error, [error: Error.t()]}
@@ -412,7 +413,7 @@ defmodule StarkInfra.PixPullSubscription do
   @spec cancel!(
     id: binary,
     reason: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(
@@ -434,7 +435,7 @@ defmodule StarkInfra.PixPullSubscription do
 
   ## Options:
     - `:cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Parsed PixPullSubscription struct
@@ -443,7 +444,7 @@ defmodule StarkInfra.PixPullSubscription do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, PixPullSubscription.t()} |
     {:error, [error: Error.t()]}
@@ -470,7 +471,7 @@ defmodule StarkInfra.PixPullSubscription do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: any
   def parse!(options \\ []) do
     %{content: content, signature: signature, cache_pid: cache_pid, user: user} =

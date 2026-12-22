@@ -6,6 +6,7 @@ defmodule StarkInfra.IssuingHolder do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -56,14 +57,14 @@ defmodule StarkInfra.IssuingHolder do
     - `:holders` [list of up to 100 IssuingHolder structs]: list of IssuingHolder structs to be created in the API in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingHolder structs with updated attributes
   """
   @spec create(
     holders: [IssuingHolder.t()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, [IssuingHolder.t()] } |
     { :error, [error: Error.t()] }
@@ -76,7 +77,7 @@ defmodule StarkInfra.IssuingHolder do
   """
   @spec create!(
     holders: [IssuingHolder.t()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(holders, options \\ []) do
     Rest.post!(resource(), holders, options)
@@ -90,7 +91,7 @@ defmodule StarkInfra.IssuingHolder do
 
   ## Options:
     - `:expand` [list of binarys, default nil]: fields to expand information. ex: ["rules"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingHolder struct with updated attributes
@@ -98,7 +99,7 @@ defmodule StarkInfra.IssuingHolder do
   @spec get(
     id: binary,
     expand: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, [IssuingHolder.t()] } |
     { :error, [error: Error.t()] }
@@ -112,7 +113,7 @@ defmodule StarkInfra.IssuingHolder do
   @spec get!(
     id: binary,
     expand: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
@@ -129,7 +130,7 @@ defmodule StarkInfra.IssuingHolder do
     - `:tags` [list of binarys, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
     - `:ids` [list of binarys, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:expand` [list of binarys, default nil]: fields to expand information. ex: ["rules"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingHolder structs with updated attributes
@@ -142,7 +143,7 @@ defmodule StarkInfra.IssuingHolder do
     tags: [binary] | nil,
     ids: [binary] | nil,
     expand: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :cont, [IssuingHolder.t()] } |
     { :error, [error: Error.t()] }
@@ -161,7 +162,7 @@ defmodule StarkInfra.IssuingHolder do
     tags: [binary] | nil,
     ids: [binary] | nil,
     expand: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(resource(), options)
@@ -179,7 +180,7 @@ defmodule StarkInfra.IssuingHolder do
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:expand` [string, default nil]: fields to expand information. ex: "rules, securityCode, number, expiration"
     - `:cursor` [string, default nil]: cursor returned on the previous page function call
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingHolder structs with updated attributes
@@ -194,7 +195,7 @@ defmodule StarkInfra.IssuingHolder do
     ids: [binary] | nil,
     expand: [binary] | nil,
     cursor: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :cont, {binary, [IssuingHolder.t()] }} |
     { :error, [error: Error.t()] }
@@ -214,7 +215,7 @@ defmodule StarkInfra.IssuingHolder do
     ids: [binary] | nil,
     expand: [binary] | nil,
     cursor: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)
@@ -231,7 +232,7 @@ defmodule StarkInfra.IssuingHolder do
     - `:name` [string, default nil]: card holder name.
     - `:tags` [list of strings, default nil]: list of strings for tagging.
     - `:rules` [list of dictionaries, default nil]: list of dictionaries with "amount": int, "currencyCode": string, "id": string, "interval": string, "name": string pairs
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target IssuingHolder with updated attributes
@@ -242,7 +243,7 @@ defmodule StarkInfra.IssuingHolder do
     name: binary | nil,
     tags: [binary] | nil,
     rules: [IssuingRule.t()] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, IssuingHolder.t() } |
     { :error, [error: Error.t()] }
@@ -259,7 +260,7 @@ defmodule StarkInfra.IssuingHolder do
     name: binary | nil,
     tags: [binary] | nil,
     rules: [IssuingRule.t()] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, parameters \\ []) do
     Rest.patch_id!(resource(), id, parameters)
@@ -273,14 +274,14 @@ defmodule StarkInfra.IssuingHolder do
     - `:id` [string]: IssuingHolder unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled IssuingHolder struct
   """
   @spec cancel(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, IssuingHolder.t() } |
     { :error, [error: Error.t()] }
@@ -293,7 +294,7 @@ defmodule StarkInfra.IssuingHolder do
   """
   @spec cancel!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(resource(), id, options)

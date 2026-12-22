@@ -4,6 +4,7 @@ defmodule StarkInfra.PixClaim do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -86,14 +87,14 @@ defmodule StarkInfra.PixClaim do
     - `:claim` [PixClaim struct]: PixClaim struct to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixClaim struct with updated attributes.
   """
   @spec create(
     PixClaim.t() | map(),
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixClaim.t()} |
     {:error, [error: Error.t()]}
@@ -108,7 +109,7 @@ defmodule StarkInfra.PixClaim do
   @doc """
   Same as create, but it will unwrap the error tuple and raise in case of error.
   """
-  @spec create!(PixClaim.t() | map(), user: Project.t() | Organization.t() | nil) :: any
+  @spec create!(PixClaim.t() | map(), user: Project.t() | Organization.t() | ApiClient.t() | nil) :: any
   def create!(keys, options \\ []) do
     Rest.post_single!(
       resource(),
@@ -124,14 +125,14 @@ defmodule StarkInfra.PixClaim do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixClaim struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixClaim.t()} |
     {:error, [error: Error.t()]}
@@ -148,7 +149,7 @@ defmodule StarkInfra.PixClaim do
   """
   @spec get!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -174,7 +175,7 @@ defmodule StarkInfra.PixClaim do
     - `:bacen_id` [string, default nil]: unique transaction id returned from Central Bank. ex: "ccf9bd9c-e99d-999e-bab9-b999ca999f99"
     - `:flow` [string, default nil]: filter for the direction of retrieved PixClaims. Options: "in" or "out".
     - `:tags` [list of strings, default nil]: list of strings to filter retrieved structs. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixClaim structs with updated attributes
@@ -192,7 +193,7 @@ defmodule StarkInfra.PixClaim do
     bacen_id: binary,
     flow: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixClaim.t()]} | {:error, [error: Error.t()]}
   def query(options \\ []) do
@@ -218,7 +219,7 @@ defmodule StarkInfra.PixClaim do
     bacen_id: binary,
     flow: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -245,7 +246,7 @@ defmodule StarkInfra.PixClaim do
     - `:bacen_id` [string, default nil]: unique transaction id returned from Central Bank. ex: "ccf9bd9c-e99d-999e-bab9-b999ca999f99"
     - `:flow` [string, default nil]: filter for the direction of retrieved PixClaims. Options: "in" or "out".
     - `:tags` [list of strings, default nil]: list of strings to filter retrieved structs. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - cursor to retrieve the next page of PixClaim structs
@@ -265,7 +266,7 @@ defmodule StarkInfra.PixClaim do
     bacen_id: binary,
     flow: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixClaim.t()]}} |
     {:error, [error: Error.t()]}
@@ -293,7 +294,7 @@ defmodule StarkInfra.PixClaim do
     bacen_id: binary,
     flow: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -316,7 +317,7 @@ defmodule StarkInfra.PixClaim do
 
   ## Parameters (optional):
     - `:reason` [string, default: "userRequested"]: reason why the PixClaim is being patched. Options: "userRequested", "accountClosure", "fraud".
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixClaim with updated attributes
@@ -325,7 +326,7 @@ defmodule StarkInfra.PixClaim do
     binary,
     status: binary,
     reason: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixClaim.t()} |
     {:error, [error: Error.t()]}
@@ -345,7 +346,7 @@ defmodule StarkInfra.PixClaim do
     binary,
     status: binary,
     reason: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, status, parameters \\ []) do
     parameters = [status: status] ++ parameters

@@ -4,6 +4,7 @@ defmodule StarkInfra.IndividualIdentity do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -74,14 +75,14 @@ defmodule StarkInfra.IndividualIdentity do
     - `:identities` [list of IndividualIdentity structs]: list of IndividualIdentity structs to be created in the API. You can send up to 100 IndividualIdentity structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IndividualIdentity structs with updated attributes
   """
   @spec create(
     identities: [IndividualIdentity.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IndividualIdentity.t()]} |
     {:error, [Error.t()]}
@@ -98,7 +99,7 @@ defmodule StarkInfra.IndividualIdentity do
   """
   @spec create!(
     identities: [IndividualIdentity.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(identities, options \\ []) do
     Rest.post!(
@@ -115,14 +116,14 @@ defmodule StarkInfra.IndividualIdentity do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IndividualIdentity struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IndividualIdentity.t()} |
     {:error, [Error.t()]}
@@ -139,7 +140,7 @@ defmodule StarkInfra.IndividualIdentity do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -161,7 +162,7 @@ defmodule StarkInfra.IndividualIdentity do
     - `:tax_ids` [list of strings, default nil]: list of CPFs to filter retrieved structs. ex: ["012.345.678-90"]
     - `:email` [string, default nil]: filter for the holder's e-mail.
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["employees", "monthly"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IndividualIdentity structs with updated attributes
@@ -175,7 +176,7 @@ defmodule StarkInfra.IndividualIdentity do
     tax_ids: [binary],
     email: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IndividualIdentity.t()]} |
     {:error, [Error.t()]}
@@ -198,7 +199,7 @@ defmodule StarkInfra.IndividualIdentity do
     tax_ids: [binary],
     email: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -221,7 +222,7 @@ defmodule StarkInfra.IndividualIdentity do
     - `:tax_ids` [list of strings, default nil]: list of CPFs to filter retrieved structs. ex: ["012.345.678-90"]
     - `:email` [string, default nil]: filter for the holder's e-mail.
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["employees", "monthly"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IndividualIdentity structs with updated attributes
@@ -237,7 +238,7 @@ defmodule StarkInfra.IndividualIdentity do
     tax_ids: [binary],
     email: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IndividualIdentity.t()]}} |
     {:error, [Error.t()]}
@@ -261,7 +262,7 @@ defmodule StarkInfra.IndividualIdentity do
     tax_ids: [binary],
     email: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -279,7 +280,7 @@ defmodule StarkInfra.IndividualIdentity do
 
   ## Parameters (optional):
     - `:tax_id` [string, default nil]: CPF to assign to the identity, with or without punctuation. ex: "012.345.678-90"
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target IndividualIdentity with updated attributes
@@ -287,7 +288,7 @@ defmodule StarkInfra.IndividualIdentity do
   @spec update(
     id: binary,
     tax_id: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IndividualIdentity.t()} |
     {:error, [Error.t()]}
@@ -305,7 +306,7 @@ defmodule StarkInfra.IndividualIdentity do
   @spec update!(
     id: binary,
     tax_id: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, options \\ []) do
     Rest.patch_id!(
@@ -324,14 +325,14 @@ defmodule StarkInfra.IndividualIdentity do
     - `:id` [string]: IndividualIdentity unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled IndividualIdentity struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IndividualIdentity.t()} |
     {:error, [Error.t()]}
@@ -348,7 +349,7 @@ defmodule StarkInfra.IndividualIdentity do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

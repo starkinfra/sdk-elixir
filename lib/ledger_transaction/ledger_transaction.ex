@@ -5,6 +5,7 @@ defmodule StarkInfra.LedgerTransaction do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.Ledger.Rule
 
@@ -67,14 +68,14 @@ defmodule StarkInfra.LedgerTransaction do
     - `:transactions` [list of LedgerTransaction structs]: list of LedgerTransaction structs to be created in the API. You can send up to 500 structs in a single request, targeting different ledgers if needed; each is applied to its Ledger in the order sent, and the resulting balance is returned for each one.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of LedgerTransaction structs with updated attributes
   """
   @spec create(
     [LedgerTransaction.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [LedgerTransaction.t()]} |
     {:error, [Error.t()]}
@@ -91,7 +92,7 @@ defmodule StarkInfra.LedgerTransaction do
   """
   @spec create!(
     [LedgerTransaction.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(transactions, options \\ []) do
     Rest.post!(
@@ -108,14 +109,14 @@ defmodule StarkInfra.LedgerTransaction do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - LedgerTransaction struct with updated attributes
   """
   @spec get(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, LedgerTransaction.t()} |
     {:error, [Error.t()]}
@@ -132,7 +133,7 @@ defmodule StarkInfra.LedgerTransaction do
   """
   @spec get!(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -156,7 +157,7 @@ defmodule StarkInfra.LedgerTransaction do
     - `:after` [Date or string, default nil]: date filter for structs created after a specified date. ex: ~D[2020-03-10]
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020-03-10]
     - `:limit` [integer, default 100, maximum 1000]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of LedgerTransaction structs with updated attributes
@@ -170,7 +171,7 @@ defmodule StarkInfra.LedgerTransaction do
     before: Date.t() | binary | nil,
     ids: [binary] | nil,
     limit: integer | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [LedgerTransaction.t() | map]}} |
     {:error, [Error.t()]} |
@@ -196,7 +197,7 @@ defmodule StarkInfra.LedgerTransaction do
     before: Date.t() | binary | nil,
     ids: [binary] | nil,
     limit: integer | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -221,7 +222,7 @@ defmodule StarkInfra.LedgerTransaction do
     - `:after` [Date or string, default nil]: date filter for structs created after a specified date. ex: ~D[2020-03-10]
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020-03-10]
     - `:limit` [integer, default 100, maximum 1000]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of LedgerTransaction structs with updated attributes and cursor to retrieve the next page of LedgerTransaction structs
@@ -236,7 +237,7 @@ defmodule StarkInfra.LedgerTransaction do
     before: Date.t() | binary | nil,
     ids: [binary] | nil,
     limit: integer | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [LedgerTransaction.t()]}} |
     {:error, [Error.t()]}
@@ -260,7 +261,7 @@ defmodule StarkInfra.LedgerTransaction do
     before: Date.t() | binary | nil,
     ids: [binary] | nil,
     limit: integer | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

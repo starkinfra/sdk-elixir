@@ -4,6 +4,7 @@ defmodule StarkInfra.Webhook do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -42,13 +43,13 @@ defmodule StarkInfra.Webhook do
     - `:subscriptions` [list of strings]: list of any non-empty combination of the available services. ex: ["contract", "credit-note", "signer", "issuing-card", "issuing-invoice", "issuing-purchase", "pix-request.in", "pix-request.out", "pix-reversal.in", "pix-reversal.out", "pix-claim", "pix-key", "pix-chargeback", "pix-infraction"]
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Webhook struct with updated attributes
   """
   @spec create(
-    user: Project.t() | Organization.t() | nil,
+    user: Project.t() | Organization.t() | ApiClient.t() | nil,
     url: binary,
     subscriptions: [binary]
   ) ::
@@ -71,7 +72,7 @@ defmodule StarkInfra.Webhook do
   @doc """
   Same as create(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec create!(user: Project.t() | Organization.t() | nil, url: binary, subscriptions: [binary]) :: any
+  @spec create!(user: Project.t() | Organization.t() | ApiClient.t() | nil, url: binary, subscriptions: [binary]) :: any
   def create!(options \\ []) do
     %{user: user, url: url, subscriptions: subscriptions} =
       Enum.into(
@@ -93,14 +94,14 @@ defmodule StarkInfra.Webhook do
     - `id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Webhook struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Webhook.t()} |
     {:error, [%Error{}]}
@@ -111,7 +112,7 @@ defmodule StarkInfra.Webhook do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, user: Project.t() | Organization.t() | nil) :: Webhook.t()
+  @spec get!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: Webhook.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -121,14 +122,14 @@ defmodule StarkInfra.Webhook do
 
   ## Options:
     - `:limit` [integer, default nil]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of Webhook structs with updated attributes
   """
   @spec query(
     limit: integer,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     (
       {:cont, {:ok, [Webhook.t()]}} |
@@ -146,7 +147,7 @@ defmodule StarkInfra.Webhook do
   """
   @spec query!(
     limit: integer,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     (
       {:cont, [Webhook.t()]} |
@@ -165,7 +166,7 @@ defmodule StarkInfra.Webhook do
   ## Options:
     - `:cursor` [string, default nil]: cursor returned on the previous page function call
     - `:limit` [integer, default 100]: maximum number of structs to be retrieved. Max = 100. ex: 35
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of Webhook structs with updated attributes
@@ -174,7 +175,7 @@ defmodule StarkInfra.Webhook do
   @spec page(
     cursor: binary,
     limit: integer,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, {binary, [Webhook.t()]}} |
     {:error, [%Error{}]}
@@ -188,7 +189,7 @@ defmodule StarkInfra.Webhook do
   @spec page!(
     cursor: binary,
     limit: integer,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: [Webhook.t()]
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)
@@ -202,14 +203,14 @@ defmodule StarkInfra.Webhook do
     - `id` [string]: Webhook unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - deleted Webhook struct
   """
   @spec delete(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Webhook.t()} |
     {:error, [%Error{}]}
@@ -222,7 +223,7 @@ defmodule StarkInfra.Webhook do
   """
   @spec delete!(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: Webhook.t()
   def delete!(id, options \\ []) do
     Rest.delete_id!(resource(), id, options)

@@ -4,6 +4,7 @@ defmodule StarkInfra.BusinessAttachment do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -61,14 +62,14 @@ defmodule StarkInfra.BusinessAttachment do
     - `:attachments` [list of BusinessAttachment]: list of BusinessAttachment structs to be created in the API. Limited to 1 attachment per request. Only PDF, JPG and PNG files up to 8 MB are accepted; name must be unique among the identity's other "created" attachments; and the target BusinessIdentity must be in "created"/"pending" status with fewer than 2 attachments already on it.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of BusinessAttachment structs with updated attributes
   """
   @spec create(
     attachments: [BusinessAttachment.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [BusinessAttachment.t()]} |
     {:error, Error.t()}
@@ -85,7 +86,7 @@ defmodule StarkInfra.BusinessAttachment do
   """
   @spec create!(
     attachments: [BusinessAttachment.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(attachments, options \\ []) do
     Rest.post!(
@@ -103,7 +104,7 @@ defmodule StarkInfra.BusinessAttachment do
 
   ## Options:
     - `:expand` [list of strings, default nil]: fields to expand information. ex: ["content"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - BusinessAttachment struct that corresponds to the given id.
@@ -111,7 +112,7 @@ defmodule StarkInfra.BusinessAttachment do
   @spec get(
     id: binary,
     expand: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, BusinessAttachment.t()} |
     {:error, Error.t()}
@@ -129,7 +130,7 @@ defmodule StarkInfra.BusinessAttachment do
   @spec get!(
     id: binary,
     expand: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -149,7 +150,7 @@ defmodule StarkInfra.BusinessAttachment do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["created", "canceled", "approved", "denied"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["doc-principal"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of BusinessAttachment structs with updated attributes
@@ -161,7 +162,7 @@ defmodule StarkInfra.BusinessAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [BusinessAttachment.t()]} |
     {:error, Error.t()}
@@ -182,7 +183,7 @@ defmodule StarkInfra.BusinessAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -203,7 +204,7 @@ defmodule StarkInfra.BusinessAttachment do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["created", "canceled", "approved", "denied"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["doc-principal"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of BusinessAttachment structs with updated attributes
@@ -217,7 +218,7 @@ defmodule StarkInfra.BusinessAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [BusinessAttachment.t()]}} |
     {:error, Error.t()}
@@ -239,7 +240,7 @@ defmodule StarkInfra.BusinessAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -256,14 +257,14 @@ defmodule StarkInfra.BusinessAttachment do
     - `:id` [string]: BusinessAttachment unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled BusinessAttachment struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, BusinessAttachment.t()} |
     {:error, Error.t()}
@@ -280,7 +281,7 @@ defmodule StarkInfra.BusinessAttachment do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

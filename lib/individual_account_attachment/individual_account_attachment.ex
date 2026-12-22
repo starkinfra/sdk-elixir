@@ -4,6 +4,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -58,14 +59,14 @@ defmodule StarkInfra.IndividualAccountAttachment do
     - `:attachments` [list of IndividualAccountAttachment structs]: list of IndividualAccountAttachment structs to be created in the API. The API accepts a single attachment per create call.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IndividualAccountAttachment structs with updated attributes
   """
   @spec create(
     attachments: [IndividualAccountAttachment.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IndividualAccountAttachment.t()]} |
     {:error, [Error.t()]}
@@ -82,7 +83,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
   """
   @spec create!(
     attachments: [IndividualAccountAttachment.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(attachments, options \\ []) do
     Rest.post!(
@@ -99,14 +100,14 @@ defmodule StarkInfra.IndividualAccountAttachment do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IndividualAccountAttachment struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IndividualAccountAttachment.t()} |
     {:error, [Error.t()]}
@@ -123,7 +124,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -143,7 +144,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. Options: "created", "canceled", "processing", "success", "failed", "deleted"
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["employees", "monthly"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IndividualAccountAttachment structs with updated attributes
@@ -155,7 +156,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IndividualAccountAttachment.t()]} |
     {:error, [Error.t()]}
@@ -176,7 +177,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -197,7 +198,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. Options: "created", "canceled", "processing", "success", "failed", "deleted"
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["employees", "monthly"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IndividualAccountAttachment structs with updated attributes
@@ -211,7 +212,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IndividualAccountAttachment.t()]}} |
     {:error, [Error.t()]}
@@ -233,7 +234,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -250,14 +251,14 @@ defmodule StarkInfra.IndividualAccountAttachment do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled IndividualAccountAttachment struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IndividualAccountAttachment.t()} |
     {:error, [Error.t()]}
@@ -274,7 +275,7 @@ defmodule StarkInfra.IndividualAccountAttachment do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

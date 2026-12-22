@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingStockRule do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -57,14 +58,14 @@ defmodule StarkInfra.IssuingStockRule do
     - `:rules` [list of IssuingStockRule structs]: list of IssuingStockRule structs to be created in the API. You can send up to 100 IssuingStockRule structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingStockRule structs with updated attributes
   """
   @spec create(
     rules: [IssuingStockRule.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IssuingStockRule.t()]} |
     {:error, [Error.t()]}
@@ -81,7 +82,7 @@ defmodule StarkInfra.IssuingStockRule do
   """
   @spec create!(
     rules: [IssuingStockRule.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(rules, options \\ []) do
     Rest.post!(
@@ -102,7 +103,7 @@ defmodule StarkInfra.IssuingStockRule do
     - `:stock_ids` [list of strings, default nil]: list of stock_ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["card", "corporate"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingStockRule structs with updated attributes
@@ -115,7 +116,7 @@ defmodule StarkInfra.IssuingStockRule do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [IssuingStockRule.t()]}} |
     {:error, [Error.t()]} |
@@ -140,7 +141,7 @@ defmodule StarkInfra.IssuingStockRule do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [IssuingStockRule.t()]} |
     {:error, [Error.t()]} |
@@ -167,7 +168,7 @@ defmodule StarkInfra.IssuingStockRule do
     - `:stock_ids` [list of strings, default nil]: list of stock_ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["card", "corporate"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingStockRule structs with updated attributes
@@ -182,7 +183,7 @@ defmodule StarkInfra.IssuingStockRule do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingStockRule.t()]}} |
     {:error, [Error.t()]}
@@ -205,7 +206,7 @@ defmodule StarkInfra.IssuingStockRule do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -225,7 +226,7 @@ defmodule StarkInfra.IssuingStockRule do
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["card", "corporate"]
     - `:emails` [list of strings, default nil]: list of emails to be notified when the stock reaches the minimum balance. ex: ["john.doe@enterprise.com"]
     - `:phones` [list of strings, default nil]: list of phones to be notified when the stock reaches the minimum balance. ex: ["+55 (11) 91234 5678"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target IssuingStockRule with updated attributes
@@ -236,7 +237,7 @@ defmodule StarkInfra.IssuingStockRule do
     tags: [binary] | nil,
     emails: [binary] | nil,
     phones: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingStockRule.t()} |
     {:error, [Error.t()]}
@@ -257,7 +258,7 @@ defmodule StarkInfra.IssuingStockRule do
     tags: [binary] | nil,
     emails: [binary] | nil,
     phones: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, parameters \\ []) do
     Rest.patch_id!(
@@ -274,14 +275,14 @@ defmodule StarkInfra.IssuingStockRule do
     - `:id` [string]: IssuingStockRule unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled IssuingStockRule struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingStockRule.t()} |
     {:error, [Error.t()]}
@@ -298,7 +299,7 @@ defmodule StarkInfra.IssuingStockRule do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

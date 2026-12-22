@@ -4,6 +4,7 @@ defmodule StarkInfra.PixUser do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.PixUser.Statistics
 
@@ -38,7 +39,7 @@ defmodule StarkInfra.PixUser do
 
   ## Options:
     - `:key_id` [string, default nil]: marked PixKey id. ex: "+5511989898989"
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixUser struct that corresponds to the given id.
@@ -46,7 +47,7 @@ defmodule StarkInfra.PixUser do
   @spec get(
     binary,
     key_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixUser.t()} |
     {:error, [Error.t()]}
@@ -60,7 +61,7 @@ defmodule StarkInfra.PixUser do
   @spec get!(
     binary,
     key_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: PixUser.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)

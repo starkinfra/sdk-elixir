@@ -5,6 +5,7 @@ defmodule StarkInfra.PixInfraction do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -88,7 +89,7 @@ defmodule StarkInfra.PixInfraction do
     - `:infractions` [list of PixInfraction]: list of PixInfraction structs to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - `{:error, errors}` with a single error of code `"deprecated"`; the request is never sent to the API
@@ -96,7 +97,7 @@ defmodule StarkInfra.PixInfraction do
   @deprecated "Function deprecated since v0.2.0"
   @spec create(
     [PixInfraction.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:error, [Error.t()]}
   def create(_infractions, _options \\ []) do
@@ -109,7 +110,7 @@ defmodule StarkInfra.PixInfraction do
   @deprecated "Function deprecated since v0.2.0"
   @spec create!(
     [PixInfraction.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(infractions, options \\ []) do
     case create(infractions, options) do
@@ -124,14 +125,14 @@ defmodule StarkInfra.PixInfraction do
     - `:id` [string]: struct unique id. ex: "5656565656565656".
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixInfraction struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixInfraction.t()} |
     {:error, Error.t()}
@@ -148,7 +149,7 @@ defmodule StarkInfra.PixInfraction do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -169,7 +170,7 @@ defmodule StarkInfra.PixInfraction do
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
     - `:type` [list of strings, default nil]: filter for the type of retrieved PixInfractions. Options: "fraud", "reversal", "reversalChargeback"
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixInfraction structs with updated attributes
@@ -182,7 +183,7 @@ defmodule StarkInfra.PixInfraction do
     ids: [binary] | nil,
     type: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [PixInfraction.t() | map]}} |
     {:error, [Error.t()]} |
@@ -207,7 +208,7 @@ defmodule StarkInfra.PixInfraction do
     ids: [binary] | nil,
     type: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -229,7 +230,7 @@ defmodule StarkInfra.PixInfraction do
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
     - `:type` [list of strings, default nil]: filter for the type of retrieved PixInfractions. Options: "fraud", "reversal", "reversalChargeback"
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixInfraction structs with updated attributes and cursor to retrieve the next page of PixInfraction objects
@@ -243,7 +244,7 @@ defmodule StarkInfra.PixInfraction do
     ids: [binary] | nil,
     type: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixInfraction.t() | map]}} |
     {:error, Error.t()}
@@ -266,7 +267,7 @@ defmodule StarkInfra.PixInfraction do
     ids: [binary] | nil,
     type: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -287,7 +288,7 @@ defmodule StarkInfra.PixInfraction do
 
   ## Parameters (optional):
     - `:analysis` [string, default nil]: analysis that led to the result.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixInfraction with updated attributes
@@ -297,7 +298,7 @@ defmodule StarkInfra.PixInfraction do
     result: binary,
     fraud_type: binary | nil,
     analysis: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixInfraction.t()} |
     {:error, Error.t()}
@@ -318,7 +319,7 @@ defmodule StarkInfra.PixInfraction do
     result: binary,
     fraud_type: binary | nil,
     analysis: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, result, parameters \\ []) do
     parameters = [result: result] ++ parameters
@@ -336,14 +337,14 @@ defmodule StarkInfra.PixInfraction do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled PixInfraction struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixInfraction.t()} |
     {:error, Error.t()}
@@ -360,7 +361,7 @@ defmodule StarkInfra.PixInfraction do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

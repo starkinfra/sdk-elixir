@@ -4,6 +4,7 @@ defmodule StarkInfra.PixBalance do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -31,14 +32,14 @@ defmodule StarkInfra.PixBalance do
 
   ## Options:
     - `:before` [Date or string, default nil]: date used to retrieve the balance as of the end of that day. When omitted or set to the current day, the current balance is returned. ex: ~D[2022-01-31]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixBalance struct with updated attributes
   """
   @spec get(
     before: Date.t() | binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixBalance.t()} |
     {:error, [error: Error.t()]}
@@ -54,7 +55,7 @@ defmodule StarkInfra.PixBalance do
   """
   @spec get!(
     before: Date.t() | binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(options \\ []) do
     Rest.get_list!(resource(), options) |> Enum.take(1) |> hd()

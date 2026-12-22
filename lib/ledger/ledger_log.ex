@@ -6,6 +6,7 @@ defmodule StarkInfra.Ledger.Log do
   alias StarkInfra.Ledger
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -45,14 +46,14 @@ defmodule StarkInfra.Ledger.Log do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Ledger.Log struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Log.t()} |
     {:error, [Error.t()]}
@@ -65,7 +66,7 @@ defmodule StarkInfra.Ledger.Log do
   """
   @spec get!(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
@@ -80,7 +81,7 @@ defmodule StarkInfra.Ledger.Log do
     - `:after` [Date or string, default nil]: date filter for structs created after specified date. ex: ~D[2020-03-10]
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020-03-10]
     - `:ledger_id` [string, default nil]: filter logs by Ledger id. ex: "5656565656565656"
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of Ledger.Log structs with updated attributes
@@ -91,7 +92,7 @@ defmodule StarkInfra.Ledger.Log do
     after: Date.t() | binary | nil,
     before: Date.t() | binary | nil,
     ledger_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [Log.t() | map]}} |
     {:error, [Error.t()]} |
@@ -111,7 +112,7 @@ defmodule StarkInfra.Ledger.Log do
     after: Date.t() | binary | nil,
     before: Date.t() | binary | nil,
     ledger_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(resource(), options)
@@ -128,7 +129,7 @@ defmodule StarkInfra.Ledger.Log do
     - `:after` [Date or string, default nil]: date filter for structs created after specified date. ex: ~D[2020-03-10]
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020-03-10]
     - `:ledger_id` [string, default nil]: filter logs by Ledger id. ex: "5656565656565656"
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of Ledger.Log structs with updated attributes
@@ -141,7 +142,7 @@ defmodule StarkInfra.Ledger.Log do
     after: Date.t() | binary | nil,
     before: Date.t() | binary | nil,
     ledger_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [Log.t()]}} |
     {:error, [Error.t()]}
@@ -159,7 +160,7 @@ defmodule StarkInfra.Ledger.Log do
     after: Date.t() | binary | nil,
     before: Date.t() | binary | nil,
     ledger_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)

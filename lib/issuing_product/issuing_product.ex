@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingProduct do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -48,14 +49,14 @@ defmodule StarkInfra.IssuingProduct do
 
   ## Options:
     - `:limit` [integer, default nil]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingProduct structs with updated attributes
   """
   @spec query(
     limit: integer,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, [IssuingProduct.t()] } |
     { :error, [error: Error.t()] }
@@ -68,7 +69,7 @@ defmodule StarkInfra.IssuingProduct do
   """
   @spec query!(
     limit: integer,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(resource(), options)
@@ -80,7 +81,7 @@ defmodule StarkInfra.IssuingProduct do
   ## Options:
     - `:cursor` [string, default nil]: cursor returned on the previous page function call
     - `:limit` [integer, default 100]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingProduct structs with updated attributes
@@ -89,7 +90,7 @@ defmodule StarkInfra.IssuingProduct do
   @spec page(
     cursor: binary,
     limit: integer,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, {binary, [IssuingProduct.t()]}} |
     { :error, [error: Error.t()] }
@@ -103,7 +104,7 @@ defmodule StarkInfra.IssuingProduct do
   @spec page!(
     cursor: binary,
     limit: integer,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)

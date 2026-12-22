@@ -4,6 +4,7 @@ defmodule StarkInfra.BusinessIdentity do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -67,14 +68,14 @@ defmodule StarkInfra.BusinessIdentity do
     - `:identities` [list of BusinessIdentity]: list of BusinessIdentity structs to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of BusinessIdentity structs with updated attributes
   """
   @spec create(
     identities: [BusinessIdentity.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [BusinessIdentity.t()]} |
     {:error, Error.t()}
@@ -91,7 +92,7 @@ defmodule StarkInfra.BusinessIdentity do
   """
   @spec create!(
     identities: [BusinessIdentity.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(identities, options \\ []) do
     Rest.post!(
@@ -108,14 +109,14 @@ defmodule StarkInfra.BusinessIdentity do
     - `:id` [string]: struct unique id. ex: "5656565656565656".
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - BusinessIdentity struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, BusinessIdentity.t()} |
     {:error, Error.t()}
@@ -132,7 +133,7 @@ defmodule StarkInfra.BusinessIdentity do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -153,7 +154,7 @@ defmodule StarkInfra.BusinessIdentity do
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["onboarding-123"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:tax_ids` [list of strings, default nil]: list of company tax IDs (CNPJ) to filter retrieved structs. ex: ["20.018.183/0001-80"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of BusinessIdentity structs with updated attributes
@@ -166,7 +167,7 @@ defmodule StarkInfra.BusinessIdentity do
     tags: [binary],
     ids: [binary],
     tax_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [BusinessIdentity.t()]} |
     {:error, Error.t()}
@@ -188,7 +189,7 @@ defmodule StarkInfra.BusinessIdentity do
     tags: [binary],
     ids: [binary],
     tax_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -210,7 +211,7 @@ defmodule StarkInfra.BusinessIdentity do
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["onboarding-123"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:tax_ids` [list of strings, default nil]: list of company tax IDs (CNPJ) to filter retrieved structs. ex: ["20.018.183/0001-80"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of BusinessIdentity structs with updated attributes
@@ -225,7 +226,7 @@ defmodule StarkInfra.BusinessIdentity do
     tags: [binary],
     ids: [binary],
     tax_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [BusinessIdentity.t()]}} |
     {:error, Error.t()}
@@ -248,7 +249,7 @@ defmodule StarkInfra.BusinessIdentity do
     tags: [binary],
     ids: [binary],
     tax_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -266,7 +267,7 @@ defmodule StarkInfra.BusinessIdentity do
   ## Parameters (optional):
     - `:status` [string, default nil]: only "processing" is accepted, to trigger the AI Model analysis. The identity must currently be in "created"/"pending" status and must already have at least one BusinessAttachment associated with it.
     - `:tags` [list of strings, default nil]: list of strings for reference when searching for BusinessIdentities. ex: ["onboarding-123"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target BusinessIdentity with updated attributes
@@ -275,7 +276,7 @@ defmodule StarkInfra.BusinessIdentity do
     id: binary,
     status: binary | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, BusinessIdentity.t()} |
     {:error, [Error.t()]}
@@ -294,7 +295,7 @@ defmodule StarkInfra.BusinessIdentity do
     id: binary,
     status: binary | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, parameters \\ []) do
     Rest.patch_id!(
@@ -312,14 +313,14 @@ defmodule StarkInfra.BusinessIdentity do
     - `:id` [string]: BusinessIdentity unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled BusinessIdentity struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, BusinessIdentity.t()} |
     {:error, Error.t()}
@@ -336,7 +337,7 @@ defmodule StarkInfra.BusinessIdentity do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

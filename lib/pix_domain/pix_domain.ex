@@ -4,6 +4,7 @@ defmodule StarkInfra.PixDomain do
   alias StarkInfra.Utils.Rest
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.PixDomain.Certificate
 
@@ -34,13 +35,13 @@ defmodule StarkInfra.PixDomain do
   Receive a stream of PixDomain objects.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixDomain structs with updated attributes
   """
   @spec query(
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixDomain.t()]} |
     {:error, Error.t()}
@@ -55,7 +56,7 @@ defmodule StarkInfra.PixDomain do
   Same as query(), but it will unwrap the error tuple and raise in case of errors.
   """
   @spec query!(
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(

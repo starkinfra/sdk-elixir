@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingHolder.Log do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -44,14 +45,14 @@ defmodule StarkInfra.IssuingHolder.Log do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingHolder.Log struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, Log.t() } |
     { :error, [Error.t()] }
@@ -68,7 +69,7 @@ defmodule StarkInfra.IssuingHolder.Log do
   """
   @spec get!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -88,7 +89,7 @@ defmodule StarkInfra.IssuingHolder.Log do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:types` [list of strings, default nil]: filter for log event types. ex: ["created", "blocked"]
     - `:holder_ids` [list of strings, default nil]: list of IssuingHolder ids to filter logs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingHolder.Log structs with updated attributes
@@ -100,7 +101,7 @@ defmodule StarkInfra.IssuingHolder.Log do
     before: Date.t() | binary,
     types: [binary],
     holder_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, {binary, [Log.t()]} } |
     { :error, [Error.t()] }
@@ -121,7 +122,7 @@ defmodule StarkInfra.IssuingHolder.Log do
     before: Date.t() | binary,
     types: [binary],
     holder_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -142,7 +143,7 @@ defmodule StarkInfra.IssuingHolder.Log do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:types` [list of strings, default nil]: filter for log event types. ex: ["created", "blocked"]
     - `:holder_ids` [list of strings, default nil]: list of IssuingHolder ids to filter logs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingHolder.Log structs with updated attributes
@@ -156,7 +157,7 @@ defmodule StarkInfra.IssuingHolder.Log do
     before: Date.t() | binary,
     types: [binary],
     holder_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, {binary, [Log.t()]} } |
     { :error, [Error.t()] }
@@ -178,7 +179,7 @@ defmodule StarkInfra.IssuingHolder.Log do
     before: Date.t() | binary,
     types: [binary],
     holder_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

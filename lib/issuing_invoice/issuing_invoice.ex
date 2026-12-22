@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingInvoice do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -60,14 +61,14 @@ defmodule StarkInfra.IssuingInvoice do
     - `:invoice` [IssuingInvoice struct]: IssuingInvoice struct to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingInvoice struct with updated attributes
   """
   @spec create(
     invoice: IssuingInvoice.t(),
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingInvoice.t()} |
     {:error, [Error.t()]}
@@ -84,7 +85,7 @@ defmodule StarkInfra.IssuingInvoice do
   """
   @spec create!(
     invoice: IssuingInvoice.t(),
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(invoice, options \\ []) do
     Rest.post_single!(
@@ -101,14 +102,14 @@ defmodule StarkInfra.IssuingInvoice do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingInvoice struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingInvoice.t()} |
     {:error, [Error.t()]}
@@ -125,7 +126,7 @@ defmodule StarkInfra.IssuingInvoice do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -144,7 +145,7 @@ defmodule StarkInfra.IssuingInvoice do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["created", "expired", "overdue", "paid"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingInvoices structs with updated attributes
@@ -155,7 +156,7 @@ defmodule StarkInfra.IssuingInvoice do
     before: Date.t() | binary | nil,
     status: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingInvoice.t()]}} |
     {:error, [Error.t()]}
@@ -175,7 +176,7 @@ defmodule StarkInfra.IssuingInvoice do
     before: Date.t() | binary | nil,
     status: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -194,7 +195,7 @@ defmodule StarkInfra.IssuingInvoice do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["created", "expired", "overdue", "paid"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingInvoices structs with updated attributes
@@ -207,7 +208,7 @@ defmodule StarkInfra.IssuingInvoice do
     before: Date.t() | binary | nil,
     status: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingInvoice.t()]}} |
     {:error, [Error.t()]}
@@ -228,7 +229,7 @@ defmodule StarkInfra.IssuingInvoice do
     before: Date.t() | binary | nil,
     status: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

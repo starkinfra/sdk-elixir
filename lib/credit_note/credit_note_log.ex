@@ -6,6 +6,7 @@ defmodule StarkInfra.CreditNote.Log do
   alias StarkInfra.CreditNote
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -47,7 +48,7 @@ defmodule StarkInfra.CreditNote.Log do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Parameters (optional):
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - CreditNote.Log struct with updated attributes
@@ -55,7 +56,7 @@ defmodule StarkInfra.CreditNote.Log do
   @spec get(
     binary,
     user: Project.t() |
-    Organization.t() | nil
+    Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [Log.t()]} |
     {:error, [Error.t()]}
@@ -68,7 +69,7 @@ defmodule StarkInfra.CreditNote.Log do
   """
   @spec get!(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: Log.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
@@ -83,7 +84,7 @@ defmodule StarkInfra.CreditNote.Log do
     - `:before` [Date or string, default nil] date filter for structs created only before specified date. ex: ~D[2020, 3, 10]
     - `:types` [list of strings, default []]: filter for log event types. Options: “canceled”, “created”, “expired”, “failed”, “refunded”, “registered”, “sending”, “sent”, “signed”, “success”.
     - `:note_ids` [list of strings, default []]: list of CreditNote ids to filter logs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of CreditNote.Log structs with updated attributes
@@ -94,7 +95,7 @@ defmodule StarkInfra.CreditNote.Log do
     before: Date.t() | binary,
     types: [binary],
     note_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     ({:cont, {:ok, [Log.t()]}} |
     {:error, [Error.t()]},
@@ -112,7 +113,7 @@ defmodule StarkInfra.CreditNote.Log do
     before: Date.t() | binary,
     types: [binary],
     note_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: [Log.t()]
   def query!(options \\ []) do
     Rest.get_list!(resource(), options)
@@ -129,7 +130,7 @@ defmodule StarkInfra.CreditNote.Log do
     - `:before` [Date or string, default nil] date filter for structs created only before specified date. ex: ~D[2020, 3, 10]
     - `:types` [list of strings, default []]: filter for log event types. Options: “canceled”, “created”, “expired”, “failed”, “refunded”, “registered”, “sending”, “sent”, “signed”, “success”.
     - `:note_ids` [list of strings, default []]: list of CreditNote ids to filter logs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of CreditNote.Log structs with updated attributes
@@ -142,7 +143,7 @@ defmodule StarkInfra.CreditNote.Log do
     before: Date.t() | binary,
     types: [binary],
     note_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, {binary, [Invoice.t()]}} |
     {:error, [Error.t()]}
@@ -159,7 +160,7 @@ defmodule StarkInfra.CreditNote.Log do
     after: Date.t() | binary,
     before: Date.t() | binary,
     note_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     [Log.t()]
   def page!(options \\ []) do

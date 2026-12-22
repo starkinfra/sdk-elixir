@@ -6,6 +6,7 @@ defmodule StarkInfra.PixDispute.Log do
   alias StarkInfra.PixDispute
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -47,14 +48,14 @@ defmodule StarkInfra.PixDispute.Log do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixDispute.Log struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Log.t()} |
     {:error, [Error.t()]}
@@ -67,7 +68,7 @@ defmodule StarkInfra.PixDispute.Log do
   """
   @spec get!(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
@@ -83,7 +84,7 @@ defmodule StarkInfra.PixDispute.Log do
     - `:types` [list of strings, default nil]: filter retrieved structs by types. ex: ["created", "delivered"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
     - `:dispute_ids` [list of strings, default nil]: list of PixDispute ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixDispute.Log structs with updated attributes
@@ -95,7 +96,7 @@ defmodule StarkInfra.PixDispute.Log do
     types: [binary],
     ids: [binary],
     dispute_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [Log.t()]}} |
     {:error, [Error.t()]} |
@@ -116,7 +117,7 @@ defmodule StarkInfra.PixDispute.Log do
     types: [binary],
     ids: [binary],
     dispute_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(resource(), options)
@@ -134,7 +135,7 @@ defmodule StarkInfra.PixDispute.Log do
     - `:types` [list of strings, default nil]: filter retrieved structs by types. ex: ["created", "delivered"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
     - `:dispute_ids` [list of strings, default nil]: list of PixDispute ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixDispute.Log structs with updated attributes
@@ -148,7 +149,7 @@ defmodule StarkInfra.PixDispute.Log do
     types: [binary],
     ids: [binary],
     dispute_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [Log.t()]}} |
     {:error, [Error.t()]}
@@ -167,7 +168,7 @@ defmodule StarkInfra.PixDispute.Log do
     types: [binary],
     ids: [binary],
     dispute_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)
