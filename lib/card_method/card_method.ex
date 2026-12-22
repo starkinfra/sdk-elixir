@@ -3,6 +3,7 @@ defmodule StarkInfra.CardMethod do
   alias StarkInfra.Utils.Rest
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -33,14 +34,14 @@ defmodule StarkInfra.CardMethod do
 
   ## Options:
     - `:search` [string, default nil]: keyword to search for code, name or number. ex: "token"
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of CardMethod structs with updated attributes
   """
   @spec query(
     search: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [CardMethod.t()]} |
     {:error, Error.t()}
@@ -56,7 +57,7 @@ defmodule StarkInfra.CardMethod do
   """
   @spec query!(
     search: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(

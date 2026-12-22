@@ -4,6 +4,7 @@ defmodule StarkInfra.StaticBrcode do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -68,14 +69,14 @@ defmodule StarkInfra.StaticBrcode do
     - `:brcodes` [list of StaticBrcode structs]: list of StaticBrcode structs to be created in the API. You can send up to 100 StaticBrcode structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of StaticBrcode structs with updated attributes
   """
   @spec create(
     brcodes: [StaticBrcode.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [StaticBrcode.t()]} |
     {:error, Error.t()}
@@ -92,7 +93,7 @@ defmodule StarkInfra.StaticBrcode do
   """
   @spec create!(
     brcodes: [StaticBrcode.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(brcodes, options \\ []) do
     Rest.post!(
@@ -109,14 +110,14 @@ defmodule StarkInfra.StaticBrcode do
     - `:uuid` [string]: struct's unique uuid. ex: "97756273400d42ce9086404fe10ea0d6"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - StaticBrcode struct with updated attributes
   """
   @spec get(
     uuid: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, StaticBrcode.t()} |
     {:error, Error.t()}
@@ -133,7 +134,7 @@ defmodule StarkInfra.StaticBrcode do
   """
   @spec get!(
     uuid: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(uuid, options \\ []) do
     Rest.get_id!(
@@ -152,7 +153,7 @@ defmodule StarkInfra.StaticBrcode do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-10]
     - `:uuids` [list of strings, default nil]: list of uuids to filter retrieved structs. ex: ["97756273400d42ce9086404fe10ea0d6", "e3da0b6d56fa4045b9b295b2be82436e"]
     - `:tags` [list of strings, default nil]: list of tags to filter retrieved structs. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of StaticBrcode structs with updated attributes
@@ -163,7 +164,7 @@ defmodule StarkInfra.StaticBrcode do
     before: Date.t() | binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [StaticBrcode.t()]} |
     {:error, Error.t()}
@@ -183,7 +184,7 @@ defmodule StarkInfra.StaticBrcode do
     before: Date.t() | binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -203,7 +204,7 @@ defmodule StarkInfra.StaticBrcode do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-10]
     - `:uuids` [list of strings, default nil]: list of uuids to filter retrieved structs. ex: ["97756273400d42ce9086404fe10ea0d6", "e3da0b6d56fa4045b9b295b2be82436e"]
     - `:tags` [list of strings, default nil]: list of tags to filter retrieved structs. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of StaticBrcode structs with updated attributes
@@ -216,7 +217,7 @@ defmodule StarkInfra.StaticBrcode do
     before: Date.t() | binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [StaticBrcode.t()]}} |
     {:error, Error.t()}
@@ -237,7 +238,7 @@ defmodule StarkInfra.StaticBrcode do
     before: Date.t() | binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

@@ -4,6 +4,7 @@ defmodule StarkInfra.CreditNote.Signer do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -48,7 +49,7 @@ defmodule StarkInfra.CreditNote.Signer do
     - `:id` [string]: Signer's unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Signer struct with updated attributes
@@ -56,7 +57,7 @@ defmodule StarkInfra.CreditNote.Signer do
   @deprecated "Use StarkInfra.CreditSigner.resend_token/2 instead"
   @spec resend_token(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Signer.t()} |
     {:error, [Error.t()]}
@@ -70,7 +71,7 @@ defmodule StarkInfra.CreditNote.Signer do
   @deprecated "Use StarkInfra.CreditSigner.resend_token!/2 instead"
   @spec resend_token!(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: Signer.t()
   def resend_token!(id, options \\ []) do
     Rest.patch_id!(resource(), id, Keyword.merge(options, is_sent: false))

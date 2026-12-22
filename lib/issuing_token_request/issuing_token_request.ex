@@ -3,6 +3,7 @@ defmodule StarkInfra.IssuingTokenRequest do
   alias StarkInfra.Utils.Rest
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -51,14 +52,14 @@ defmodule StarkInfra.IssuingTokenRequest do
     - `:request` [IssuingTokenRequest struct]: IssuingTokenRequest struct to be sent to the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingTokenRequest struct with updated attributes
   """
   @spec create(
     request: IssuingTokenRequest.t() | map(),
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingTokenRequest.t()} |
     {:error, [Error.t()]}
@@ -75,7 +76,7 @@ defmodule StarkInfra.IssuingTokenRequest do
   """
   @spec create!(
     request: IssuingTokenRequest.t() | map(),
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(request, options \\ []) do
     Rest.post_single!(

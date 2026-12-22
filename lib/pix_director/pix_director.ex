@@ -3,6 +3,7 @@ defmodule StarkInfra.PixDirector do
   alias StarkInfra.Utils.Rest
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -56,14 +57,14 @@ defmodule StarkInfra.PixDirector do
     - `:director` [PixDirector struct]: PixDirector struct to be created in the API
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixDirector struct with updated attributes
   """
   @spec create(
     PixDirector.t() | map(),
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixDirector.t()} |
     {:error, [error: Error.t()]}
@@ -80,7 +81,7 @@ defmodule StarkInfra.PixDirector do
   """
   @spec create!(
     PixDirector.t() | map(),
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(director, options \\ []) do
     Rest.post_single!(

@@ -4,6 +4,7 @@ defmodule StarkInfra.PixKey do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -73,14 +74,14 @@ defmodule StarkInfra.PixKey do
     - `:key` [PixKey struct]: PixKey struct to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixKey struct with updated attributes.
   """
   @spec create(
     PixKey.t() | map(),
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixKey.t()} |
     {:error, [error: Error.t()]}
@@ -97,7 +98,7 @@ defmodule StarkInfra.PixKey do
   """
   @spec create!(
     PixKey.t() | map(),
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(keys, options \\ []) do
     Rest.post_single!(
@@ -117,7 +118,7 @@ defmodule StarkInfra.PixKey do
   ## Options:
     - `:end_to_end_id` [string, default nil]: central bank's unique transaction id. If the request results in the creation of a PixRequest, the same endToEndId should be used. If this parameter is not passed, one endToEndId will be automatically created. Example: "E00002649202201172211u34srod19le"
     - `:expand` [list of strings, default nil]: fields to expand in the response. Options: "statistics", "ownerStatistics".
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixKey struct that corresponds to the given id.
@@ -126,7 +127,7 @@ defmodule StarkInfra.PixKey do
     binary,
     payer_id: binary,
     end_to_end_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixKey.t()} |
     {:error, [error: Error.t()]}
@@ -142,7 +143,7 @@ defmodule StarkInfra.PixKey do
     binary,
     payer_id: binary,
     end_to_end_id: binary | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, payer_id, options \\ []) do
     options = [payer_id: payer_id] ++ options
@@ -160,7 +161,7 @@ defmodule StarkInfra.PixKey do
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:type` [list of strings, default nil]: filter for the type of retrieved PixKeys. Options: "cpf", "cnpj", "phone", "email", "evp".
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixKey structs with updated attributes
@@ -172,7 +173,7 @@ defmodule StarkInfra.PixKey do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [PixKey.t()]} |
     {:error, [Error.t()]},
@@ -191,7 +192,7 @@ defmodule StarkInfra.PixKey do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(resource(), options)
@@ -209,7 +210,7 @@ defmodule StarkInfra.PixKey do
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:type` [list of strings, default nil]: filter for the type of retrieved PixKeys. Options: "cpf", "cnpj", "phone", "email", "evp".
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - cursor to retrieve the next page of PixKey structs
@@ -223,7 +224,7 @@ defmodule StarkInfra.PixKey do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {:binary, [PixKey.t()]}} |
     { :error, [error: Error.t()]}
@@ -242,7 +243,7 @@ defmodule StarkInfra.PixKey do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)
@@ -273,7 +274,7 @@ defmodule StarkInfra.PixKey do
     account_type: binary,
     branch_code: binary,
     name: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixKey.t()} |
     {:error, [error: Error.t()]}
@@ -297,7 +298,7 @@ defmodule StarkInfra.PixKey do
     account_type: binary,
     branch_code: binary,
     name: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, reason, parameters \\ []) do
     parameters = [reason: reason] ++ parameters
@@ -315,14 +316,14 @@ defmodule StarkInfra.PixKey do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled pixKey struct
   """
   @spec cancel(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixKey.t()] } |
     {:error, [error: Error.t()]}
@@ -339,7 +340,7 @@ defmodule StarkInfra.PixKey do
   """
   @spec cancel!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

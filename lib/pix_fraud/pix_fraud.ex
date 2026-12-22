@@ -4,6 +4,7 @@ defmodule StarkInfra.PixFraud do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -60,14 +61,14 @@ defmodule StarkInfra.PixFraud do
     - `:frauds` [list of PixFraud]: list of PixFraud structs to be created in the API. You can send up to 100 PixFraud structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixFraud structs with updated attributes
   """
   @spec create(
     frauds: [PixFraud.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixFraud.t()]} |
     {:error, Error.t()}
@@ -84,7 +85,7 @@ defmodule StarkInfra.PixFraud do
   """
   @spec create!(
     frauds: [PixFraud.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(frauds, options \\ []) do
     Rest.post!(
@@ -101,14 +102,14 @@ defmodule StarkInfra.PixFraud do
     - `:id` [string]: struct unique id. ex: "5656565656565656".
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixFraud struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixFraud.t()} |
     {:error, Error.t()}
@@ -125,7 +126,7 @@ defmodule StarkInfra.PixFraud do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -147,7 +148,7 @@ defmodule StarkInfra.PixFraud do
     - `:bacen_id` [string, default nil]: unique transaction id returned from Central Bank. ex: "ccf9bd9c-e99d-999e-bab9-b999ca999f99"
     - `:type` [list of strings, default nil]: filter for the type of retrieved PixFrauds. Options: "identity", "mule", "scam", "other"
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["fraudulent"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixFraud structs with updated attributes
@@ -161,7 +162,7 @@ defmodule StarkInfra.PixFraud do
     bacen_id: binary,
     type: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixFraud.t()]} |
     {:error, Error.t()}
@@ -184,7 +185,7 @@ defmodule StarkInfra.PixFraud do
     bacen_id: binary,
     type: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -206,7 +207,7 @@ defmodule StarkInfra.PixFraud do
     - `:bacen_id` [string, default nil]: unique transaction id returned from Central Bank. ex: "ccf9bd9c-e99d-999e-bab9-b999ca999f99"
     - `:type` [list of strings, default nil]: filter for the type of retrieved PixFrauds. Options: "identity", "mule", "scam", "other"
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["fraudulent"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixFraud structs with updated attributes
@@ -222,7 +223,7 @@ defmodule StarkInfra.PixFraud do
     bacen_id: binary,
     type: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixFraud.t()]}} |
     {:error, Error.t()}
@@ -246,7 +247,7 @@ defmodule StarkInfra.PixFraud do
     bacen_id: binary,
     type: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -262,14 +263,14 @@ defmodule StarkInfra.PixFraud do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled PixFraud struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixFraud.t()} |
     {:error, Error.t()}
@@ -286,7 +287,7 @@ defmodule StarkInfra.PixFraud do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

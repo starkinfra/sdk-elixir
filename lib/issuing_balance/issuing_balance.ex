@@ -5,6 +5,7 @@ defmodule StarkInfra.IssuingBalance do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
 
   @moduledoc """
   Groups IssuingBalance related functions
@@ -45,13 +46,13 @@ defmodule StarkInfra.IssuingBalance do
   Receive the IssuingBalance struct linked to your Workspace in the Stark Infra API
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingBalance struct with updated attributes
   """
   @spec get(
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     { :ok, [IssuingBalance.t()] } |
     { :error, [error: Error.t()] }
@@ -66,7 +67,7 @@ defmodule StarkInfra.IssuingBalance do
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
   @spec get!(
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def get!(options \\ []) do
     Rest.get_list!(resource(), options) |> Enum.take(1) |> hd()

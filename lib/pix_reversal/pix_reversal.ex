@@ -6,6 +6,7 @@ defmodule StarkInfra.PixReversal do
   alias StarkInfra.User.Project
   alias StarkInfra.Utils.Parse
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -76,14 +77,14 @@ defmodule StarkInfra.PixReversal do
     - `:reversals` [list of PixReversal objects]: list of PixReversal structs to be created in the API
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixReversal structs with updated attributes
   """
   @spec create(
     [PixReversal.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixReversal.t()]} |
     {:error, [error: Error.t()]}
@@ -100,7 +101,7 @@ defmodule StarkInfra.PixReversal do
   """
   @spec create!(
     [PixReversal.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixReversal.t()]} |
     {:error, [error: Error.t()]}
@@ -119,14 +120,14 @@ defmodule StarkInfra.PixReversal do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixReversal struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixReversal.t()} |
     {:error, [error: Error.t()]}
@@ -143,7 +144,7 @@ defmodule StarkInfra.PixReversal do
   """
   @spec get!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixReversal.t()} |
     {:error, [error: Error.t()]}
@@ -167,7 +168,7 @@ defmodule StarkInfra.PixReversal do
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
     - `:return_ids` [list of strings, default nil]: central bank's unique reversal transaction IDs. ex: ["D20018183202202030109X3OoBHG74wo", "D20018183202202030109X3OoBHG72rd"].
     - `:external_ids` [list of strings, default nil]: url safe strings that must be unique among all your PixReversals. Duplicated external IDs will cause failures. By default, this parameter will block any PixReversal that repeats amount and receiver information on the same date. ex: ["my-internal-id-123456", "my-internal-id-654321"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixReversal structs with updated attributes
@@ -181,7 +182,7 @@ defmodule StarkInfra.PixReversal do
     ids: [binary],
     return_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixReversal.t()} |
     {:error, [error: Error.t()]}
@@ -204,7 +205,7 @@ defmodule StarkInfra.PixReversal do
     ids: [binary],
     return_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixReversal.t()} |
     {:error, [error: Error.t()]}
@@ -229,7 +230,7 @@ defmodule StarkInfra.PixReversal do
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
     - `:return_ids` [list of strings, default nil]: central bank's unique reversal transaction ID. ex: ["D20018183202202030109X3OoBHG74wo", "D20018183202202030109X3OoBHG72rd"].
     - `:external_ids` [list of strings, default nil]: url safe string that must be unique among all your PixReversals. Duplicated external IDs will cause failures. By default, this parameter will block any PixReversal that repeats amount and receiver information on the same date. ex: ["my-internal-id-123456", "my-internal-id-654321"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixReversal structs with updated attributes
@@ -245,7 +246,7 @@ defmodule StarkInfra.PixReversal do
     ids: [binary],
     return_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixReversal.t()} |
     {:error, [error: Error.t()]}
@@ -269,7 +270,7 @@ defmodule StarkInfra.PixReversal do
     ids: [binary],
     return_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixReversal.t()} |
     {:error, [error: Error.t()]}
@@ -291,7 +292,7 @@ defmodule StarkInfra.PixReversal do
 
   ## Options:
     - `cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Parsed PixReversal object
@@ -300,7 +301,7 @@ defmodule StarkInfra.PixReversal do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   )::
     {:ok, PixReversal.t()} |
     {:error, [error: Error.t()]}
@@ -327,7 +328,7 @@ defmodule StarkInfra.PixReversal do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: any
   def parse!(options \\ []) do
     %{content: content, signature: signature, cache_pid: cache_pid, user: user} =

@@ -4,6 +4,7 @@ defmodule StarkInfra.PixStatement do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -58,14 +59,14 @@ defmodule StarkInfra.PixStatement do
     - `:statement` [PixStatement struct]: PixStatement struct to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixStatement struct with updated attributes.
   """
   @spec create(
     PixStatement.t() | map(),
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixStatement.t()} |
     {:error, [error: Error.t()]}
@@ -82,7 +83,7 @@ defmodule StarkInfra.PixStatement do
   """
   @spec create!(
     PixStatement.t() | map(),
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixStatement.t()} |
     {:error, [error: Error.t()]}
@@ -101,14 +102,14 @@ defmodule StarkInfra.PixStatement do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixStatement struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixStatement.t()} |
     {:error, [error: Error.t()]}
@@ -121,7 +122,7 @@ defmodule StarkInfra.PixStatement do
   """
   @spec get!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixStatement.t()} |
     {:error, [error: Error.t()]}
@@ -135,7 +136,7 @@ defmodule StarkInfra.PixStatement do
   ## Options:
     - `:limit` [integer, default nil]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixStatement structs with updated attributes
@@ -143,7 +144,7 @@ defmodule StarkInfra.PixStatement do
   @spec query(
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [PixStatement.t()]} |
     {:error, [Error.t()]})
@@ -157,7 +158,7 @@ defmodule StarkInfra.PixStatement do
   @spec query!(
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [PixStatement.t()]} |
     {:error, [Error.t()]})
@@ -172,7 +173,7 @@ defmodule StarkInfra.PixStatement do
     - `:cursor` [string, default nil]: cursor returned on the previous page function call
     - `:limit` [integer, default 100]: maximum number of structs to be retrieved. Max = 100. ex: 35
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixStatement structs with updated attributes
@@ -182,7 +183,7 @@ defmodule StarkInfra.PixStatement do
     cursor: binary,
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [PixStatement.t()]} |
     {:error, [Error.t()]})
@@ -197,7 +198,7 @@ defmodule StarkInfra.PixStatement do
     cursor: binary,
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [PixStatement.t()]} |
     {:error, [Error.t()]})
@@ -212,14 +213,14 @@ defmodule StarkInfra.PixStatement do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - .gzip file containing a PixStatement in .csv format
   """
   @spec csv(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, binary} |
     {:error, [error: Error.t()]}
@@ -232,7 +233,7 @@ defmodule StarkInfra.PixStatement do
   """
   @spec csv!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, binary} |
     {:error, [error: Error.t()]}

@@ -5,6 +5,7 @@ defmodule StarkInfra.Ledger do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.Ledger.Rule
 
@@ -55,14 +56,14 @@ defmodule StarkInfra.Ledger do
     - `:ledgers` [list of Ledger structs]: list of Ledger structs to be created in the API. You can send up to 100 Ledger structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of Ledger structs with updated attributes
   """
   @spec create(
     [Ledger.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [Ledger.t()]} |
     {:error, [Error.t()]}
@@ -79,7 +80,7 @@ defmodule StarkInfra.Ledger do
   """
   @spec create!(
     [Ledger.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(ledgers, options \\ []) do
     Rest.post!(
@@ -96,14 +97,14 @@ defmodule StarkInfra.Ledger do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Ledger struct with updated attributes
   """
   @spec get(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, Ledger.t()} |
     {:error, [Error.t()]}
@@ -120,7 +121,7 @@ defmodule StarkInfra.Ledger do
   """
   @spec get!(
     binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -140,7 +141,7 @@ defmodule StarkInfra.Ledger do
     - `:ids` [list of strings, default nil]: list of Ledger ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:external_ids` [list of strings, default nil]: list of Ledger external ids to filter retrieved structs. ex: ["my-internal-id-123456", "my-internal-id-654321"]
     - `:tags` [list of strings, default nil]: list of tags to filter retrieved structs. ex: ["account/123", "savings"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of Ledger structs with updated attributes
@@ -152,7 +153,7 @@ defmodule StarkInfra.Ledger do
     ids: [binary] | nil,
     external_ids: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [Ledger.t() | map]}} |
     {:error, [Error.t()]} |
@@ -176,7 +177,7 @@ defmodule StarkInfra.Ledger do
     ids: [binary] | nil,
     external_ids: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -197,7 +198,7 @@ defmodule StarkInfra.Ledger do
     - `:ids` [list of strings, default nil]: list of Ledger ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:external_ids` [list of strings, default nil]: list of Ledger external ids to filter retrieved structs. ex: ["my-internal-id-123456", "my-internal-id-654321"]
     - `:tags` [list of strings, default nil]: list of tags to filter retrieved structs. ex: ["account/123", "savings"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of Ledger structs with updated attributes and cursor to retrieve the next page of Ledger structs
@@ -210,7 +211,7 @@ defmodule StarkInfra.Ledger do
     ids: [binary] | nil,
     external_ids: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [Ledger.t()]}} |
     {:error, [Error.t()]}
@@ -232,7 +233,7 @@ defmodule StarkInfra.Ledger do
     ids: [binary] | nil,
     external_ids: [binary] | nil,
     tags: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -251,7 +252,7 @@ defmodule StarkInfra.Ledger do
     - `:rules` [list of Rule structs or maps, default nil]: list of Rule structs linked to the Ledger. Rules are used to limit the balance of the Ledger. ex: [%StarkInfra.Ledger.Rule{key: "minimumBalance", value: 0}]
     - `:tags` [list of strings, default nil]: list of strings for reference when searching for Ledgers. ex: ["account/123", "savings"]
     - `:metadata` [map, default nil]: map used to store additional information about the Ledger struct. ex: %{"accountId" => "123", "accountType" => "savings"}
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target Ledger struct with updated attributes
@@ -261,7 +262,7 @@ defmodule StarkInfra.Ledger do
     rules: [Rule.t() | map] | nil,
     tags: [binary] | nil,
     metadata: map | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, Ledger.t()} |
     {:error, [Error.t()]}
@@ -281,7 +282,7 @@ defmodule StarkInfra.Ledger do
     rules: [Rule.t() | map] | nil,
     tags: [binary] | nil,
     metadata: map | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, options \\ []) do
     Rest.patch_id!(

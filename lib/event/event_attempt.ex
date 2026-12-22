@@ -4,6 +4,7 @@ defmodule StarkInfra.Event.Attempt do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -34,14 +35,14 @@ defmodule StarkInfra.Event.Attempt do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Event.Attempt struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Attempt.t()} |
     {:error, [%Error{}]}
@@ -52,7 +53,7 @@ defmodule StarkInfra.Event.Attempt do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, user: Project.t() | Organization.t() | nil) :: Attempt.t()
+  @spec get!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: Attempt.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -66,7 +67,7 @@ defmodule StarkInfra.Event.Attempt do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:event_ids` [list of strings, default nil]: list of Event ids to filter attempts. ex: ["5656565656565656", "4545454545454545"]
     - `:webhook_ids` [list of strings, default nil]: list of Webhook ids to filter attempts. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of Event.Attempt structs with updated attributes
@@ -77,7 +78,7 @@ defmodule StarkInfra.Event.Attempt do
     before: Date.t() | binary,
     event_ids: [binary],
     webhook_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     ({:cont, {:ok, [Attempt.t()]}} |
     {:error, [Error.t()]} |
@@ -97,7 +98,7 @@ defmodule StarkInfra.Event.Attempt do
     before: Date.t() | binary,
     event_ids: [binary],
     webhook_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     ({:cont, [Attempt.t()]} |
     {:halt, any} |
@@ -118,7 +119,7 @@ defmodule StarkInfra.Event.Attempt do
     - `:before` [Date or string, default nil]: date filter for structs created only before specified date. ex: ~D[2020-03-25]
     - `:event_ids` [list of strings, default nil]: list of Event ids to filter attempts. ex: ["5656565656565656", "4545454545454545"]
     - `:webhook_ids` [list of strings, default nil]: list of Webhook ids to filter attempts. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of Attempt structs with updated attributes and cursor to retrieve the next page of Attempt structs
@@ -130,7 +131,7 @@ defmodule StarkInfra.Event.Attempt do
     before: Date.t() | binary,
     event_ids: [binary],
     webhook_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, {binary, [Attempt.t()]}} |
     {:error, [%Error{}]}
@@ -148,7 +149,7 @@ defmodule StarkInfra.Event.Attempt do
     before: Date.t() | binary,
     event_ids: [binary],
     webhook_ids: [binary],
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: [Attempt.t()]
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)

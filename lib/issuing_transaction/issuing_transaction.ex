@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingTransaction do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -50,14 +51,14 @@ defmodule StarkInfra.IssuingTransaction do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingTransaction struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingTransaction.t()} |
     {:error, [Error.t()]}
@@ -74,7 +75,7 @@ defmodule StarkInfra.IssuingTransaction do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -96,7 +97,7 @@ defmodule StarkInfra.IssuingTransaction do
     - `:ids` [list of strings, default [], default nil]: purchase IDs
     - `:limit` [integer, default nil]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
     - `:source` [string, default nil]: filter transactions by the source entity that generated them. ex: "issuing-purchase/5656565656565656"
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingTransaction structs with updated attributes
@@ -109,7 +110,7 @@ defmodule StarkInfra.IssuingTransaction do
     status: binary | nil,
     ids: [binary] | nil,
     limit: integer | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingTransaction.t()]}} |
     {:error, [Error.t()]}
@@ -131,7 +132,7 @@ defmodule StarkInfra.IssuingTransaction do
     status: binary | nil,
     ids: [binary] | nil,
     limit: integer | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -152,7 +153,7 @@ defmodule StarkInfra.IssuingTransaction do
     - `:ids` [list of strings, default [], default nil]: purchase IDs
     - `:limit` [integer, default 100]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
     - `:cursor` [string, default nil]: cursor returned on the previous page function call
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingTransaction structs with updated attributes
@@ -167,7 +168,7 @@ defmodule StarkInfra.IssuingTransaction do
     ids: [binary] | nil,
     limit: integer | nil,
     cursor: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingTransaction.t()]}} |
     {:error, [Error.t()]}
@@ -190,7 +191,7 @@ defmodule StarkInfra.IssuingTransaction do
     ids: [binary] | nil,
     limit: integer | nil,
     cursor: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

@@ -7,6 +7,7 @@ defmodule StarkInfra.IssuingToken do
   alias StarkInfra.Utils.JSON
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -92,14 +93,14 @@ defmodule StarkInfra.IssuingToken do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingToken struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingToken.t()} |
     {:error, [Error.t()]}
@@ -116,7 +117,7 @@ defmodule StarkInfra.IssuingToken do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -138,7 +139,7 @@ defmodule StarkInfra.IssuingToken do
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["travel", "food"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:external_ids` [list of strings, default nil]: list of external ids to filter retrieved structs. ex: ["DSHRMC00002626944b0e3b539d4d459281bdba90c2588791"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingToken structs with updated attributes
@@ -152,7 +153,7 @@ defmodule StarkInfra.IssuingToken do
     tags: [binary],
     ids: [binary],
     external_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IssuingToken.t()]} |
     {:error, [Error.t()]}
@@ -175,7 +176,7 @@ defmodule StarkInfra.IssuingToken do
     tags: [binary],
     ids: [binary],
     external_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -198,7 +199,7 @@ defmodule StarkInfra.IssuingToken do
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["travel", "food"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:external_ids` [list of strings, default nil]: list of external ids to filter retrieved structs. ex: ["DSHRMC00002626944b0e3b539d4d459281bdba90c2588791"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingToken structs with updated attributes
@@ -214,7 +215,7 @@ defmodule StarkInfra.IssuingToken do
     tags: [binary],
     ids: [binary],
     external_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingToken.t()]}} |
     {:error, [Error.t()]}
@@ -238,7 +239,7 @@ defmodule StarkInfra.IssuingToken do
     tags: [binary],
     ids: [binary],
     external_ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -256,7 +257,7 @@ defmodule StarkInfra.IssuingToken do
   ## Options:
     - `:status` [string, default nil]: you may block the IssuingToken by passing "blocked" or activate by passing "active". Options: "active", "blocked"
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target IssuingToken with updated attributes
@@ -265,7 +266,7 @@ defmodule StarkInfra.IssuingToken do
     id: binary,
     status: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingToken.t()} |
     {:error, [Error.t()]}
@@ -284,7 +285,7 @@ defmodule StarkInfra.IssuingToken do
     id: binary,
     status: binary,
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, parameters \\ []) do
     Rest.patch_id!(
@@ -301,14 +302,14 @@ defmodule StarkInfra.IssuingToken do
     - `:id` [string]: IssuingToken unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled IssuingToken struct
   """
   @spec cancel(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingToken.t()} |
     {:error, [Error.t()]}
@@ -325,7 +326,7 @@ defmodule StarkInfra.IssuingToken do
   """
   @spec cancel!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(
@@ -347,7 +348,7 @@ defmodule StarkInfra.IssuingToken do
 
   ## Options:
     - `:cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Parsed IssuingToken struct
@@ -356,7 +357,7 @@ defmodule StarkInfra.IssuingToken do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, {IssuingToken.t(), binary}} |
     {:error, [Error.t()]}
@@ -383,7 +384,7 @@ defmodule StarkInfra.IssuingToken do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: any
   def parse!(options \\ []) do
     %{content: content, signature: signature, cache_pid: cache_pid, user: user} =

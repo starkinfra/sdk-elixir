@@ -6,6 +6,7 @@ defmodule StarkInfra.IssuingPurchase do
   alias StarkInfra.Utils.Parse
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -146,14 +147,14 @@ defmodule StarkInfra.IssuingPurchase do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingPurchase struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingPurchase.t()} |
     {:error, [Error.t()]}
@@ -170,7 +171,7 @@ defmodule StarkInfra.IssuingPurchase do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -193,7 +194,7 @@ defmodule StarkInfra.IssuingPurchase do
     - `:card_ids` [list of strings, default []]: card  IDs. ex: ["5656565656565656", "4545454545454545"]
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["approved", "canceled", "denied", "confirmed", "voided"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingPurchase structs with updated attributes
@@ -207,7 +208,7 @@ defmodule StarkInfra.IssuingPurchase do
     holder_ids: [binary],
     card_ids: [binary],
     status: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingPurchase.t()]}} |
     {:error, [Error.t()]}
@@ -230,7 +231,7 @@ defmodule StarkInfra.IssuingPurchase do
     holder_ids: [binary],
     card_ids: [binary],
     status: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -252,7 +253,7 @@ defmodule StarkInfra.IssuingPurchase do
     - `:holder_ids` [list of strings, default []]: card holder IDs. ex: ["5656565656565656", "4545454545454545"]
     - `:card_ids` [list of strings, default []]: card  IDs. ex: ["5656565656565656", "4545454545454545"]
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["approved", "canceled", "denied", "confirmed", "voided"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingPurchase structs with updated attributes
@@ -268,7 +269,7 @@ defmodule StarkInfra.IssuingPurchase do
     holder_ids: [binary],
     card_ids: [binary],
     status: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingPurchase.t()]}} |
     {:error, [Error.t()]}
@@ -292,7 +293,7 @@ defmodule StarkInfra.IssuingPurchase do
     holder_ids: [binary],
     card_ids: [binary],
     status: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -310,7 +311,7 @@ defmodule StarkInfra.IssuingPurchase do
   ## Parameters (optional):
     - `:tags` [list of strings, default nil]: list of strings for tagging. ex: ["tony", "stark"]
     - `:description` [string, default nil]: new IssuingPurchase description. Max of 140 characters. ex: "Office Supplies"
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target IssuingPurchase with updated attributes
@@ -319,7 +320,7 @@ defmodule StarkInfra.IssuingPurchase do
     id: binary,
     tags: [binary] | nil,
     description: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingPurchase.t()} |
     {:error, [Error.t()]}
@@ -338,7 +339,7 @@ defmodule StarkInfra.IssuingPurchase do
     id: binary,
     tags: [binary] | nil,
     description: binary | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update!(id, parameters \\ []) do
     Rest.patch_id!(
@@ -413,7 +414,7 @@ defmodule StarkInfra.IssuingPurchase do
 
   ## Options
     - `cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Parsed IssuingPurchase struct
@@ -422,7 +423,7 @@ defmodule StarkInfra.IssuingPurchase do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   )::
     {:ok, IssuingPurchase.t()} |
     {:error, [error: Error.t()]}
@@ -449,7 +450,7 @@ defmodule StarkInfra.IssuingPurchase do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: any
   def parse!(options \\ []) do
     %{content: content, signature: signature, cache_pid: cache_pid, user: user} =

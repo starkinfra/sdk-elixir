@@ -6,6 +6,7 @@ defmodule StarkInfra.PixKey.Log do
   alias StarkInfra.PixKey
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -47,14 +48,14 @@ defmodule StarkInfra.PixKey.Log do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixKey.Log struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, Log.t()} |
     {:error, [Error.t()]}
@@ -67,7 +68,7 @@ defmodule StarkInfra.PixKey.Log do
   """
   @spec get!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: Log.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
@@ -83,7 +84,7 @@ defmodule StarkInfra.PixKey.Log do
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020, 3, 10]
     - `:types` [list of strings, default nil]: filter retrieved structs by types. ex: ["created"] or ["failed"]
     - `:key_ids` [list of strings, default nil]: list of PixKey IDs to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixKey.Log structs with updated attributes
@@ -95,7 +96,7 @@ defmodule StarkInfra.PixKey.Log do
     before: Date.t() | binary | nil,
     types: [binary] | nil,
     key_ids: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [Log.t()]}} |
     {:error, [Error.t()]}
@@ -113,7 +114,7 @@ defmodule StarkInfra.PixKey.Log do
     before: Date.t() | binary | nil,
     types: [binary] | nil,
     key_ids: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: {binary, [Log.t()]}
   def query!(options \\ []) do
     Rest.get_list!(resource(), options)
@@ -131,7 +132,7 @@ defmodule StarkInfra.PixKey.Log do
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020, 3, 10]
     - `:types` [list of strings, default nil]: filter retrieved structs by types. ex: ["created"] or ["failed"]
     - `:key_ids` [list of strings, default nil]: list of PixKey IDs to filter retrieved objects. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixKey.Log structs with updated attributes
@@ -145,7 +146,7 @@ defmodule StarkInfra.PixKey.Log do
     before: Date.t() | binary | nil,
     types: [binary] | nil,
     key_ids: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [Log.t()]}} |
     {:error, [Error.t()]}
@@ -164,7 +165,7 @@ defmodule StarkInfra.PixKey.Log do
     before: Date.t() | binary | nil,
     types: [binary] | nil,
     key_ids: [binary] | nil,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: {binary, [Log.t()]}
   def page!(options \\ []) do
     Rest.get_page!(resource(), options)

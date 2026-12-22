@@ -6,6 +6,7 @@ defmodule StarkInfra.IssuingCard do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -83,7 +84,7 @@ defmodule StarkInfra.IssuingCard do
 
   ## Options:
     - `:expand` [list of strings, default []]: fields to expand information. Options: "rules", "security_code", "number", "expiration", "is_pin_defined". ex: ["rules", "security_code", "number", "expiration", "is_pin_defined"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingCard structs with updated attributes
@@ -91,7 +92,7 @@ defmodule StarkInfra.IssuingCard do
   @spec create(
     [IssuingCard.t() | map],
     expand: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IssuingCard.t()]} |
     {:error, [Error.t()]}
@@ -109,7 +110,7 @@ defmodule StarkInfra.IssuingCard do
   @spec create!(
     [IssuingCard.t() | map],
     expand: [binary] | nil,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(cards, options \\ []) do
     Rest.post!(
@@ -133,7 +134,7 @@ defmodule StarkInfra.IssuingCard do
     - `:endings` [list of strings, default nil]: filter cards by their last 4 digits. Max 30 items. ex: ["1234", "5678"]
     - `:limit` [integer, default nil]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
     - `:expand` [list of strings, default []]: fields to expand information. ex: ["rules", "security_code", "number", "expiration"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingCards structs with updated attributes
@@ -149,7 +150,7 @@ defmodule StarkInfra.IssuingCard do
     ids: [binary],
     limit: integer,
     expand: [binary],
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) ::
     {:ok, [IssuingCard.t()]} |
     {:error, [Error.t()]}
@@ -174,7 +175,7 @@ defmodule StarkInfra.IssuingCard do
     ids: [binary],
     limit: integer,
     expand: [binary],
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -197,7 +198,7 @@ defmodule StarkInfra.IssuingCard do
     - `:limit` [integer, default 100]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
     - `:cursor` [string, default nil]: cursor returned on the previous page function call
     - `:expand` [list of strings, default []]: fields to expand information. ex: ["rules", "security_code", "number", "expiration"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingCards structs with updated attributes
@@ -215,7 +216,7 @@ defmodule StarkInfra.IssuingCard do
     limit: integer,
     cursor: binary,
     expand: [binary],
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) ::
     {:ok, {binary, [IssuingCard.t()]}} |
     {:error, [Error.t()]}
@@ -241,7 +242,7 @@ defmodule StarkInfra.IssuingCard do
     limit: integer,
     cursor: binary,
     expand: [binary],
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -258,7 +259,7 @@ defmodule StarkInfra.IssuingCard do
 
   ## Options:
     - `:expand` [list of strings, default nil]: fields to expand information. ex: ["rules"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingCards struct with updated attributes
@@ -266,7 +267,7 @@ defmodule StarkInfra.IssuingCard do
   @spec get(
     id: binary,
     expand: [binary] | nil,
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) ::
     {:ok, IssuingCard.t()} |
     {:error, [Error.t()]}
@@ -284,7 +285,7 @@ defmodule StarkInfra.IssuingCard do
   @spec get!(
     id: binary,
     expand: [binary] | nil,
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -309,7 +310,7 @@ defmodule StarkInfra.IssuingCard do
     - `:holder_name` [string, default nil]: card holder name, to assign a holder to a pending card. `:holder_name`, `:holder_tax_id` and `:holder_external_id` go together. ex: "Tony Stark"
     - `:holder_tax_id` [string, default nil]: card holder tax ID. ex: "012.345.678-90"
     - `:holder_external_id` [string, default nil]: card holder unique id. ex: "my-entity/123". To assign a holder and activate the card in the same call, also pass `:status` "active" and `:pin`.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - target IssuingCard with updated attributes
@@ -324,7 +325,7 @@ defmodule StarkInfra.IssuingCard do
     holder_name: binary,
     holder_tax_id: binary,
     holder_external_id: binary,
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) ::
     {:ok, IssuingCard.t()} |
     {:error, [Error.t()]}
@@ -349,7 +350,7 @@ defmodule StarkInfra.IssuingCard do
     holder_name: binary,
     holder_tax_id: binary,
     holder_external_id: binary,
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) :: any
   def update!(id, parameters \\ []) do
     Rest.patch_id!(
@@ -367,14 +368,14 @@ defmodule StarkInfra.IssuingCard do
     - `:cards` [list of maps]: items with `:id` and the fields to change. Every non-nil field is sent, so prefer plain maps such as `%{id: "5656565656565656", holder_name: "Tony Stark", holder_tax_id: "012.345.678-90", holder_external_id: "my-entity/123"}`; do not reuse structs returned by get/2 or query/1.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingCard structs with updated attributes
   """
   @spec update_multi(
     [map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IssuingCard.t()]} |
     {:error, [Error.t()]}
@@ -391,7 +392,7 @@ defmodule StarkInfra.IssuingCard do
   """
   @spec update_multi!(
     [map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def update_multi!(cards, options \\ []) do
     Rest.patch_multi!(
@@ -408,14 +409,14 @@ defmodule StarkInfra.IssuingCard do
     - `:id` [string]: IssuingCard unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - canceled IssuingCard struct
   """
   @spec cancel(
     id: binary,
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) ::
     {:ok, IssuingCard.t()} |
     {:error, [Error.t()]}
@@ -432,7 +433,7 @@ defmodule StarkInfra.IssuingCard do
   """
   @spec cancel!(
     id: binary,
-    user: (Organization.t() | Project.t() | nil)
+    user: (Organization.t() | Project.t() | ApiClient.t() | nil)
   ) :: any
   def cancel!(id, options \\ []) do
     Rest.delete_id!(

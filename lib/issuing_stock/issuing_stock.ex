@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingStock do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -51,7 +52,7 @@ defmodule StarkInfra.IssuingStock do
 
   ## Options:
     - `:expand` [list of strings, default nil]: fields to expand information. ex: ["balance"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingStock struct with updated attributes
@@ -59,7 +60,7 @@ defmodule StarkInfra.IssuingStock do
   @spec get(
     binary,
     expand: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingStock.t()} |
     {:error, [Error.t()]}
@@ -70,7 +71,7 @@ defmodule StarkInfra.IssuingStock do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, expand: [binary], user: Project.t() | Organization.t() | nil) :: IssuingStock.t()
+  @spec get!(binary, expand: [binary], user: Project.t() | Organization.t() | ApiClient.t() | nil) :: IssuingStock.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -86,7 +87,7 @@ defmodule StarkInfra.IssuingStock do
     - `:embosser_ids` [list of strings, default nil]: Embosser unique ids. ex: ["5656565656565656", "4545454545454545"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:expand` [list of strings, default nil]: fields to expand information. ex: ["balance"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingStock structs with updated attributes
@@ -99,7 +100,7 @@ defmodule StarkInfra.IssuingStock do
     embosser_ids: [binary],
     ids: [binary],
     expand: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [IssuingStock.t()]}} |
     {:error, [Error.t()]} |
@@ -121,7 +122,7 @@ defmodule StarkInfra.IssuingStock do
     embosser_ids: [binary],
     ids: [binary],
     expand: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [IssuingStock.t()]} |
     {:error, [Error.t()]} |
@@ -145,7 +146,7 @@ defmodule StarkInfra.IssuingStock do
     - `:embosser_ids` [list of strings, default nil]: Embosser unique ids. ex: ["5656565656565656", "4545454545454545"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:expand` [list of strings, default nil]: fields to expand information. ex: ["balance"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingStock structs with updated attributes
@@ -160,7 +161,7 @@ defmodule StarkInfra.IssuingStock do
     embosser_ids: [binary],
     ids: [binary],
     expand: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingStock.t()]}} |
     {:error, [Error.t()]}
@@ -180,7 +181,7 @@ defmodule StarkInfra.IssuingStock do
     embosser_ids: [binary],
     ids: [binary],
     expand: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     [IssuingStock.t()]
   def page!(options \\ []) do

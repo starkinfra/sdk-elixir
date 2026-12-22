@@ -4,6 +4,7 @@ defmodule StarkInfra.Utils.Check do
   alias EllipticCurve.PrivateKey
   alias StarkInfra.Project
   alias StarkInfra.Organization
+  alias StarkInfra.ApiClient
 
   def environment(environment) do
   case environment do
@@ -117,9 +118,20 @@ defmodule StarkInfra.Utils.Check do
   user
   end
 
+  def user(user = %ApiClient{}) do
+  user
+  end
+
   defp organization_user() do
   case Application.fetch_env(:starkinfra, :organization) do
     {:ok, organization_info} -> organization_info |> StarkInfra.organization()
+    :error -> api_client_user()
+  end
+  end
+
+  defp api_client_user() do
+  case Application.fetch_env(:starkinfra, :api_client) do
+    {:ok, api_client_info} -> api_client_info |> StarkInfra.api_client()
     :error -> raise "no default user was located in configs and no user was passed in the request"
   end
   end

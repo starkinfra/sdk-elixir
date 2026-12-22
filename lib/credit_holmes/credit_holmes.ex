@@ -4,6 +4,7 @@ defmodule StarkInfra.CreditHolmes do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -55,14 +56,14 @@ defmodule StarkInfra.CreditHolmes do
     - `:holmes` [list of CreditHolmes structs]: list of CreditHolmes structs to be created in the API. You can send up to 100 CreditHolmes structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of CreditHolmes structs with updated attributes
   """
   @spec create(
     [CreditHolmes.t() | map],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [CreditHolmes.t()]} |
     {:error, [Error.t()]}
@@ -79,7 +80,7 @@ defmodule StarkInfra.CreditHolmes do
   """
   @spec create!(
     [CreditHolmes.t() | map],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(holmes, options \\ []) do
     Rest.post!(
@@ -96,14 +97,14 @@ defmodule StarkInfra.CreditHolmes do
     - `:id` [string]: struct's unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - CreditHolmes struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, CreditHolmes.t()} |
     {:error, [Error.t()]}
@@ -114,7 +115,7 @@ defmodule StarkInfra.CreditHolmes do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, user: Project.t() | Organization.t() | nil) :: any
+  @spec get!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -129,7 +130,7 @@ defmodule StarkInfra.CreditHolmes do
     - `:status` [string, default nil]: filter for status of retrieved structs. Options: "created", "failed", "success"
     - `:tags` [list of strings, default []]: tags to filter retrieved structs. ex: ["tony", "stark"]
     - `:ids` [list of strings, default []]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of CreditHolmes structs with updated attributes
@@ -141,7 +142,7 @@ defmodule StarkInfra.CreditHolmes do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [CreditHolmes.t()]}} |
     {:error, [Error.t()]} |
@@ -162,7 +163,7 @@ defmodule StarkInfra.CreditHolmes do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [CreditHolmes.t()]} |
     {:error, [Error.t()]} |
@@ -185,7 +186,7 @@ defmodule StarkInfra.CreditHolmes do
     - `:status` [string, default nil]: filter for status of retrieved structs. Options: "created", "failed", "success"
     - `:tags` [list of strings, default []]: tags to filter retrieved structs. ex: ["tony", "stark"]
     - `:ids` [list of strings, default []]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of CreditHolmes structs with updated attributes
@@ -199,7 +200,7 @@ defmodule StarkInfra.CreditHolmes do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [CreditHolmes.t()]}} |
     {:error, [Error.t()]}
@@ -218,7 +219,7 @@ defmodule StarkInfra.CreditHolmes do
     status: binary,
     tags: [binary],
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     [CreditHolmes.t()]
   def page!(options \\ []) do

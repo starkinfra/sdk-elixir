@@ -4,6 +4,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -93,14 +94,14 @@ defmodule StarkInfra.PixInternalTransactionReport do
     - `:reports` [list of PixInternalTransactionReport]: list of PixInternalTransactionReport structs to be created in the API. You can send up to 100 PixInternalTransactionReport structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixInternalTransactionReport structs with updated attributes
   """
   @spec create(
     reports: [PixInternalTransactionReport.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixInternalTransactionReport.t()]} |
     {:error, Error.t()}
@@ -117,7 +118,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
   """
   @spec create!(
     reports: [PixInternalTransactionReport.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(reports, options \\ []) do
     Rest.post!(
@@ -134,14 +135,14 @@ defmodule StarkInfra.PixInternalTransactionReport do
     - `:id` [string]: struct unique id. ex: "5656565656565656".
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixInternalTransactionReport struct that corresponds to the given id.
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, PixInternalTransactionReport.t()} |
     {:error, Error.t()}
@@ -158,7 +159,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -177,7 +178,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020-03-10]
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. Options: ["created", "processing", "success", "failed"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixInternalTransactionReport structs with updated attributes
@@ -188,7 +189,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
     before: Date.t() | binary,
     status: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [PixInternalTransactionReport.t()]} |
     {:error, Error.t()}
@@ -208,7 +209,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
     before: Date.t() | binary,
     status: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -228,7 +229,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
     - `:before` [Date or string, default nil]: date filter for structs created before a specified date. ex: ~D[2020-03-10]
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. Options: ["created", "processing", "success", "failed"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixInternalTransactionReport structs with updated attributes
@@ -241,7 +242,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
     before: Date.t() | binary,
     status: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [PixInternalTransactionReport.t()]}} |
     {:error, Error.t()}
@@ -262,7 +263,7 @@ defmodule StarkInfra.PixInternalTransactionReport do
     before: Date.t() | binary,
     status: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

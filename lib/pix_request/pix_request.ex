@@ -1,6 +1,7 @@
 defmodule StarkInfra.PixRequest do
   alias __MODULE__, as: PixRequest
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.User.Project
   alias StarkInfra.Utils.Parse
   alias StarkInfra.Utils.Check
@@ -129,14 +130,14 @@ defmodule StarkInfra.PixRequest do
     - `:requests` [list of PixRequest structs]: list of PixRequest structs to be created in the API
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of PixRequest structs with updated attributes
   """
   @spec create(
     [PixRequest.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   )::
     {:ok, [PixRequest.t()]} |
     {:error, [error: Error.t()]}
@@ -153,7 +154,7 @@ defmodule StarkInfra.PixRequest do
   """
   @spec create!(
     [PixRequest.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ):: any
   def create!(requests, options \\ []) do
     Rest.post!(
@@ -170,14 +171,14 @@ defmodule StarkInfra.PixRequest do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - PixRequest struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   )::
     {:ok, PixRequest.t()} |
     {:error, [error: Error.t()]}
@@ -194,7 +195,7 @@ defmodule StarkInfra.PixRequest do
   """
   @spec get!(
     id: binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ):: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -216,7 +217,7 @@ defmodule StarkInfra.PixRequest do
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:end_to_end_ids` [list of strings, default nil]: central bank's unique transaction IDs. ex: ["E79457883202101262140HHX553UPqeq", "E79457883202101262140HHX553UPxzx"]
     - `:external_ids` [list of strings, default nil]: url safe strings that must be unique among all your PixRequests. Duplicated external IDs will cause failures. By default, this parameter will block any PixRequests that repeats amount and receiver information on the same date. ex: ["my-internal-id-123456", "my-internal-id-654321"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of PixRequest structs with updated attributes
@@ -230,7 +231,7 @@ defmodule StarkInfra.PixRequest do
     ids: [binary],
     end_to_end_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   )::
     {:ok, [PixRequest.t()]} |
     {:error, [error: Error.t()]}
@@ -253,7 +254,7 @@ defmodule StarkInfra.PixRequest do
     ids: [binary],
     end_to_end_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ):: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -276,7 +277,7 @@ defmodule StarkInfra.PixRequest do
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:end_to_end_ids` [list of strings, default nil]: central bank's unique transaction IDs. ex: ["E79457883202101262140HHX553UPqeq", "E79457883202101262140HHX553UPxzx"]
     - `:external_ids` [list of strings, default nil]: url safe strings that must be unique among all your PixRequests. Duplicated external IDs will cause failures. By default, this parameter will block any PixRequests that repeats amount and receiver information on the same date. ex: ["my-internal-id-123456", "my-internal-id-654321"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
     ## Return:
     - list of PixRequest structs with updated attributes
@@ -292,7 +293,7 @@ defmodule StarkInfra.PixRequest do
     ids: [binary],
     end_to_end_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {[PixRequest.t()], cursor: binary}} |
     {:error, [error: Error.t()]}
@@ -316,7 +317,7 @@ defmodule StarkInfra.PixRequest do
     ids: [binary],
     end_to_end_ids: [binary],
     external_ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -336,7 +337,7 @@ defmodule StarkInfra.PixRequest do
 
   ## Options:
     - `cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Parsed PixRequest object
@@ -345,7 +346,7 @@ defmodule StarkInfra.PixRequest do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   )::
     {:ok, PixRequest.t()} |
     {:error, [error: Error.t()]}
@@ -372,7 +373,7 @@ defmodule StarkInfra.PixRequest do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: any
   def parse!(options \\ []) do
     %{content: content, signature: signature, cache_pid: cache_pid, user: user} =

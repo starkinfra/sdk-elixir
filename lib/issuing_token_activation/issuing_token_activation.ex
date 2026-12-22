@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingTokenActivation do
   alias StarkInfra.Utils.Parse
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -44,7 +45,7 @@ defmodule StarkInfra.IssuingTokenActivation do
 
   ## Options:
     - `:cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Parsed IssuingTokenActivation struct
@@ -53,7 +54,7 @@ defmodule StarkInfra.IssuingTokenActivation do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, {IssuingTokenActivation.t(), binary}} |
     {:error, [Error.t()]}
@@ -80,7 +81,7 @@ defmodule StarkInfra.IssuingTokenActivation do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: any
   def parse!(options \\ []) do
     %{content: content, signature: signature, cache_pid: cache_pid, user: user} =

@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -75,14 +76,14 @@ defmodule StarkInfra.IssuingBillingInvoice do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingBillingInvoice struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingBillingInvoice.t()} |
     {:error, [Error.t()]}
@@ -93,7 +94,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, user: Project.t() | Organization.t() | nil) :: IssuingBillingInvoice.t()
+  @spec get!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: IssuingBillingInvoice.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -108,7 +109,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
     - `:status` [string, default nil]: filter for status of retrieved structs. ex: "created", "pending", "overdue", "expired", "paid"
     - `:id` [string, default nil]: filter for the IssuingBillingInvoice id. ex: "5656565656565656"
     - `:tags` [list of strings, default []]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingBillingInvoice structs with updated attributes
@@ -120,7 +121,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
     status: binary,
     id: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [IssuingBillingInvoice.t()]}} |
     {:error, [Error.t()]} |
@@ -141,7 +142,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
     status: binary,
     id: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [IssuingBillingInvoice.t()]} |
     {:error, [Error.t()]} |
@@ -163,7 +164,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
     - `:before` [DateTime or string, default nil] date filter for structs created only before specified date. ex: ~U[2020-3-10 10:30:0:0]
     - `:status` [string, default nil]: filter for status of retrieved structs. ex: "created", "pending", "overdue", "expired", "paid"
     - `:tags` [list of strings, default []]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingBillingInvoice structs with updated attributes
@@ -176,7 +177,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
     before: DateTime.t() | binary,
     status: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingBillingInvoice.t()]}} |
     {:error, [Error.t()]}
@@ -194,7 +195,7 @@ defmodule StarkInfra.IssuingBillingInvoice do
     before: DateTime.t() | binary,
     status: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     [IssuingBillingInvoice.t()]
   def page!(options \\ []) do

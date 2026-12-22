@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingRestock do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -50,14 +51,14 @@ defmodule StarkInfra.IssuingRestock do
     - `:restocks` [list of IssuingRestock structs]: list of IssuingRestock structs to be created in the API. You can send up to 100 structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingRestock structs with updated attributes
   """
   @spec create(
     [IssuingRestock.t() | map],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [IssuingRestock.t()]} |
     {:error, [Error.t()]}
@@ -74,7 +75,7 @@ defmodule StarkInfra.IssuingRestock do
   """
   @spec create!(
     [IssuingRestock.t() | map],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(restocks, options \\ []) do
     Rest.post!(
@@ -91,14 +92,14 @@ defmodule StarkInfra.IssuingRestock do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingRestock struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingRestock.t()} |
     {:error, [Error.t()]}
@@ -109,7 +110,7 @@ defmodule StarkInfra.IssuingRestock do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, user: Project.t() | Organization.t() | nil) :: IssuingRestock.t()
+  @spec get!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: IssuingRestock.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -125,7 +126,7 @@ defmodule StarkInfra.IssuingRestock do
     - `:stock_ids` [list of strings, default nil]: list of stock_ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["card", "corporate"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingRestock structs with updated attributes
@@ -138,7 +139,7 @@ defmodule StarkInfra.IssuingRestock do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [IssuingRestock.t()]}} |
     {:error, [Error.t()]} |
@@ -160,7 +161,7 @@ defmodule StarkInfra.IssuingRestock do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [IssuingRestock.t()]} |
     {:error, [Error.t()]} |
@@ -184,7 +185,7 @@ defmodule StarkInfra.IssuingRestock do
     - `:stock_ids` [list of strings, default nil]: list of stock_ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["card", "corporate"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingRestock structs with updated attributes
@@ -199,7 +200,7 @@ defmodule StarkInfra.IssuingRestock do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingRestock.t()]}} |
     {:error, [Error.t()]}
@@ -219,7 +220,7 @@ defmodule StarkInfra.IssuingRestock do
     stock_ids: [binary],
     ids: [binary],
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     [IssuingRestock.t()]
   def page!(options \\ []) do

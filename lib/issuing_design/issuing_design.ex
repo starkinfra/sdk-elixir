@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingDesign do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -47,14 +48,14 @@ defmodule StarkInfra.IssuingDesign do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingDesign struct with updated attributes
   """
   @spec get(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, IssuingDesign.t()} |
     {:error, [Error.t()]}
@@ -65,7 +66,7 @@ defmodule StarkInfra.IssuingDesign do
   @doc """
   Same as get(), but it will unwrap the error tuple and raise in case of errors.
   """
-  @spec get!(binary, user: Project.t() | Organization.t() | nil) :: IssuingDesign.t()
+  @spec get!(binary, user: Project.t() | Organization.t() | ApiClient.t() | nil) :: IssuingDesign.t()
   def get!(id, options \\ []) do
     Rest.get_id!(resource(), id, options)
   end
@@ -76,7 +77,7 @@ defmodule StarkInfra.IssuingDesign do
   ## Options:
     - `:limit` [integer, default nil]: maximum number of structs to be retrieved. Unlimited if nil. ex: 35
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingDesign structs with updated attributes
@@ -84,7 +85,7 @@ defmodule StarkInfra.IssuingDesign do
   @spec query(
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [IssuingDesign.t()]}} |
     {:error, [Error.t()]} |
@@ -101,7 +102,7 @@ defmodule StarkInfra.IssuingDesign do
   @spec query!(
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [IssuingDesign.t()]} |
     {:error, [Error.t()]} |
@@ -120,7 +121,7 @@ defmodule StarkInfra.IssuingDesign do
     - `:cursor` [string, default nil]: cursor returned on the previous page function call
     - `:limit` [integer, default 100]: maximum number of structs to be retrieved. It must be an integer between 1 and 100. ex: 50
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingDesign structs with updated attributes
@@ -130,7 +131,7 @@ defmodule StarkInfra.IssuingDesign do
     cursor: binary,
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingDesign.t()]}} |
     {:error, [Error.t()]}
@@ -145,7 +146,7 @@ defmodule StarkInfra.IssuingDesign do
     cursor: binary,
     limit: integer,
     ids: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     [IssuingDesign.t()]
   def page!(options \\ []) do
@@ -159,14 +160,14 @@ defmodule StarkInfra.IssuingDesign do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - IssuingDesign pdf file content
   """
   @spec pdf(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, binary} |
     {:error, [Error.t()]}
@@ -179,7 +180,7 @@ defmodule StarkInfra.IssuingDesign do
   """
   @spec pdf!(
     binary,
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: binary
   def pdf!(id, options \\ []) do
     Rest.get_content!(resource(), id, "pdf", options |> Keyword.delete(:user), options[:user])

@@ -6,6 +6,7 @@ defmodule StarkInfra.BrcodePreview do
   alias StarkInfra.BrcodePreview.Subscription
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -99,14 +100,14 @@ defmodule StarkInfra.BrcodePreview do
     - `:previews` [list of BrcodePreview structs]: list of BrcodePreview structs to be previewed in the API
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of BrcodePreview structs with updated attributes
   """
   @spec create(
     [BrcodePreview.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, [BrcodePreview.t()]} |
     {:error, [Error.t()]}
@@ -123,7 +124,7 @@ defmodule StarkInfra.BrcodePreview do
   """
   @spec create!(
     [BrcodePreview.t() | map()],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) :: any
   def create!(previews, options \\ []) do
     Rest.post!(

@@ -6,6 +6,7 @@ defmodule StarkInfra.PublicKey do
     alias StarkInfra.Utils.Request
     alias StarkInfra.User.Project
     alias StarkInfra.User.Organization
+    alias StarkInfra.ApiClient
     alias StarkInfra.Error
 
     @moduledoc """
@@ -30,14 +31,14 @@ defmodule StarkInfra.PublicKey do
 
     ## Options:
       - `:limit` [integer, default nil]: maximum number of structs to be retrieved. It must be an integer between 1 and 100. Unlimited if nil. ex: 1
-      - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+      - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
     ## Return:
       - stream of PublicKey structs with updated attributes
     """
     @spec query(
             limit: integer,
-            user: Project.t() | Organization.t()
+            user: Project.t() | Organization.t() | ApiClient.t()
           ) ::
             ({:cont, {:ok, [PublicKey.t()]}}
              | {:error, [Error.t()]}
@@ -61,7 +62,7 @@ defmodule StarkInfra.PublicKey do
     """
     @spec query!(
             limit: integer,
-            user: Project.t() | Organization.t()
+            user: Project.t() | Organization.t() | ApiClient.t()
           ) ::
             ({:cont, [PublicKey.t()]} | {:halt, any} | {:suspend, any}, any -> any)
     def query!(options \\ []) do
@@ -79,7 +80,7 @@ defmodule StarkInfra.PublicKey do
     ## Options:
       - `:cursor` [string, default nil]: cursor returned on the previous page function call
       - `:limit` [integer, default nil]: maximum number of structs to be retrieved. It must be an integer between 1 and 100. ex: 50
-      - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+      - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
     ## Return:
       - list of PublicKey structs with updated attributes and cursor to retrieve the next page of PublicKey objects
@@ -87,7 +88,7 @@ defmodule StarkInfra.PublicKey do
     @spec page(
             cursor: binary,
             limit: integer,
-            user: Project.t() | Organization.t()
+            user: Project.t() | Organization.t() | ApiClient.t()
           ) ::
             {:ok, {binary, [PublicKey.t()]}} | {:error, [%Error{}]}
     def page(options \\ []) do
@@ -110,7 +111,7 @@ defmodule StarkInfra.PublicKey do
     @spec page!(
             cursor: binary,
             limit: integer,
-            user: Project.t() | Organization.t()
+            user: Project.t() | Organization.t() | ApiClient.t()
           ) ::
             {binary, [PublicKey.t()]}
     def page!(options \\ []) do

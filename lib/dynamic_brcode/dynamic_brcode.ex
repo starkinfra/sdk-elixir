@@ -7,6 +7,7 @@ defmodule StarkInfra.DynamicBrcode do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -68,14 +69,14 @@ defmodule StarkInfra.DynamicBrcode do
     - `:brcodes` [list of DynamicBrcode structs]: list of DynamicBrcode structs to be created in the API. You can send up to 100 DynamicBrcode structs in a single request.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of DynamicBrcode structs with updated attributes
   """
   @spec create(
     brcodes: [DynamicBrcode.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [DynamicBrcode.t()]} |
     {:error, Error.t()}
@@ -92,7 +93,7 @@ defmodule StarkInfra.DynamicBrcode do
   """
   @spec create!(
     brcodes: [DynamicBrcode.t() | map()],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(brcodes, options \\ []) do
     Rest.post!(
@@ -109,14 +110,14 @@ defmodule StarkInfra.DynamicBrcode do
     - `:uuid` [string]: struct's unique uuid. ex: "901e71f2447c43c886f58366a5432c4b"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - DynamicBrcode struct with updated attributes
   """
   @spec get(
     uuid: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, DynamicBrcode.t()} |
     {:error, Error.t()}
@@ -133,7 +134,7 @@ defmodule StarkInfra.DynamicBrcode do
   """
   @spec get!(
     uuid: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(uuid, options \\ []) do
     Rest.get_id!(
@@ -153,7 +154,7 @@ defmodule StarkInfra.DynamicBrcode do
     - `:external_id` [string, default nil]: external ID to filter retrieved structs. ex: "my-internal-id-123456"
     - `:uuids` [list of strings, default nil]: list of uuids to filter retrieved structs. ex: ["901e71f2447c43c886f58366a5432c4b", "4e2eab725ddd495f9c98ffd97440702d"]
     - `:tags` [list of strings, default nil]: list of tags to filter retrieved structs. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of DynamicBrcode structs with updated attributes
@@ -165,7 +166,7 @@ defmodule StarkInfra.DynamicBrcode do
     external_id: binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [DynamicBrcode.t()]} |
     {:error, Error.t()}
@@ -186,7 +187,7 @@ defmodule StarkInfra.DynamicBrcode do
     external_id: binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -207,7 +208,7 @@ defmodule StarkInfra.DynamicBrcode do
     - `:external_id` [string, default nil]: external ID to filter retrieved structs. ex: "my-internal-id-123456"
     - `:uuids` [list of strings, default nil]: list of uuids to filter retrieved structs. ex: ["901e71f2447c43c886f58366a5432c4b", "4e2eab725ddd495f9c98ffd97440702d"]
     - `:tags` [list of strings, default nil]: list of tags to filter retrieved structs. ex: ["travel", "food"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of DynamicBrcode structs with updated attributes
@@ -221,7 +222,7 @@ defmodule StarkInfra.DynamicBrcode do
     external_id: binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [DynamicBrcode.t()]}} |
     {:error, Error.t()}
@@ -243,7 +244,7 @@ defmodule StarkInfra.DynamicBrcode do
     external_id: binary,
     uuids: [binary],
     tags: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(
@@ -267,7 +268,7 @@ defmodule StarkInfra.DynamicBrcode do
 
   ## Options:
     - `:cache_pid` [PID, default nil]: PID of an Agent that holds the public key cache. verify does not return one, so create it once with `{:ok, cache_pid} = Agent.start_link(fn -> %{} end)` and pass it on every call to avoid requesting the public key from the API each time. If not provided, a new cache process will be generated and the public key will be requested again.
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - verified DynamicBrcode's uuid
@@ -276,7 +277,7 @@ defmodule StarkInfra.DynamicBrcode do
     uuid: binary,
     signature: binary,
     cache_pid: PID,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, binary} |
     {:error, [Error.t()]}
@@ -302,7 +303,7 @@ defmodule StarkInfra.DynamicBrcode do
     uuid: binary,
     signature: binary,
     cache_pid: PID,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def verify!(options \\ []) do
     %{uuid: uuid, signature: signature, cache_pid: cache_pid, user: user} =

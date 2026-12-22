@@ -5,6 +5,7 @@ defmodule StarkInfra.BusinessAccountRequest do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.BusinessAccountRequest.Address
   alias StarkInfra.BusinessAccountRequest.Owner
@@ -69,14 +70,14 @@ defmodule StarkInfra.BusinessAccountRequest do
     - `:requests` [list of BusinessAccountRequest structs]: list of BusinessAccountRequest structs to be created in the API.
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of BusinessAccountRequest structs with updated attributes
   """
   @spec create(
     requests: [BusinessAccountRequest.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [BusinessAccountRequest.t()]} |
     {:error, [Error.t()]}
@@ -93,7 +94,7 @@ defmodule StarkInfra.BusinessAccountRequest do
   """
   @spec create!(
     requests: [BusinessAccountRequest.t() | map],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def create!(requests, options \\ []) do
     Rest.post!(
@@ -110,14 +111,14 @@ defmodule StarkInfra.BusinessAccountRequest do
     - `:id` [string]: struct unique id. ex: "5656565656565656"
 
   ## Options:
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - BusinessAccountRequest struct with updated attributes
   """
   @spec get(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, BusinessAccountRequest.t()} |
     {:error, [Error.t()]}
@@ -134,7 +135,7 @@ defmodule StarkInfra.BusinessAccountRequest do
   """
   @spec get!(
     id: binary,
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def get!(id, options \\ []) do
     Rest.get_id!(
@@ -154,7 +155,7 @@ defmodule StarkInfra.BusinessAccountRequest do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["created", "processing", "approved", "denied"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["breaking", "bad"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of BusinessAccountRequest structs with updated attributes
@@ -166,7 +167,7 @@ defmodule StarkInfra.BusinessAccountRequest do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, [BusinessAccountRequest.t()]} |
     {:error, Error.t()}
@@ -187,7 +188,7 @@ defmodule StarkInfra.BusinessAccountRequest do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def query!(options \\ []) do
     Rest.get_list!(
@@ -208,7 +209,7 @@ defmodule StarkInfra.BusinessAccountRequest do
     - `:status` [list of strings, default nil]: filter for status of retrieved structs. ex: ["created", "processing", "approved", "denied"]
     - `:tags` [list of strings, default nil]: tags to filter retrieved structs. ex: ["breaking", "bad"]
     - `:ids` [list of strings, default nil]: list of ids to filter retrieved structs. ex: ["5656565656565656", "4545454545454545"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of BusinessAccountRequest structs with updated attributes
@@ -222,7 +223,7 @@ defmodule StarkInfra.BusinessAccountRequest do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [BusinessAccountRequest.t()]}} |
     {:error, Error.t()}
@@ -244,7 +245,7 @@ defmodule StarkInfra.BusinessAccountRequest do
     status: [binary],
     tags: [binary],
     ids: [binary],
-    user: Organization.t() | Project.t() | nil
+    user: Organization.t() | Project.t() | ApiClient.t() | nil
   ) :: any
   def page!(options \\ []) do
     Rest.get_page!(

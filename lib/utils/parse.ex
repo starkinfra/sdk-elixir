@@ -7,6 +7,7 @@ defmodule StarkInfra.Utils.Parse do
   alias StarkInfra.Utils.API
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
   alias StarkInfra.Utils.Request
   @moduledoc false
@@ -22,7 +23,7 @@ defmodule StarkInfra.Utils.Parse do
 
   ## Options:
     - `cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - Event struct with updated attributes
@@ -33,7 +34,7 @@ defmodule StarkInfra.Utils.Parse do
     signature: binary,
     cache_pid: PID,
     resource_maker: any,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, {Event.t(), binary}} | {:error, [Error.t()]}
   def parse_and_verify(parameters \\ []) do
@@ -54,7 +55,7 @@ defmodule StarkInfra.Utils.Parse do
     cache_pid: PID,
     resource_maker: any,
     key: binary,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: {Event.t(), any}
   def parse_and_verify!(parameters \\ []) do
     case parse_and_verify(parameters) do
@@ -75,7 +76,7 @@ defmodule StarkInfra.Utils.Parse do
 
   ## Options:
     - `cache_pid` [PID, default nil]: PID of the process that holds the public key cache, returned on previous parses. If not provided, a new cache process will be generated.
-    - `user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - verified content string
@@ -84,7 +85,7 @@ defmodule StarkInfra.Utils.Parse do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) ::
     {:ok, binary} | {:error, [Error.t()]}
   def verify(parameters \\ []) do
@@ -103,7 +104,7 @@ defmodule StarkInfra.Utils.Parse do
     content: binary,
     signature: binary,
     cache_pid: PID,
-    user: Project.t() | Organization.t()
+    user: Project.t() | Organization.t() | ApiClient.t()
   ) :: binary
   def verify!(parameters \\ []) do
     case verify(parameters) do

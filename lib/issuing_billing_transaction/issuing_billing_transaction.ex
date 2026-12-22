@@ -4,6 +4,7 @@ defmodule StarkInfra.IssuingBillingTransaction do
   alias StarkInfra.Utils.Check
   alias StarkInfra.User.Project
   alias StarkInfra.User.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Error
 
   @moduledoc """
@@ -80,7 +81,7 @@ defmodule StarkInfra.IssuingBillingTransaction do
     - `:before` [DateTime or string, default nil] date filter for structs created only before specified date. ex: ~U[2020-3-10 10:30:0:0]
     - `:invoice_id` [string, default nil]: filter for the IssuingBillingInvoice id to which the retrieved IssuingBillingTransactions belong. ex: "5656565656565656"
     - `:tags` [list of strings, default []]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - stream of IssuingBillingTransaction structs with updated attributes
@@ -91,7 +92,7 @@ defmodule StarkInfra.IssuingBillingTransaction do
     before: DateTime.t() | binary,
     invoice_id: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, {:ok, [IssuingBillingTransaction.t()]}} |
     {:error, [Error.t()]} |
@@ -111,7 +112,7 @@ defmodule StarkInfra.IssuingBillingTransaction do
     before: DateTime.t() | binary,
     invoice_id: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     ({:cont, [IssuingBillingTransaction.t()]} |
     {:error, [Error.t()]} |
@@ -133,7 +134,7 @@ defmodule StarkInfra.IssuingBillingTransaction do
     - `:before` [DateTime or string, default nil] date filter for structs created only before specified date. ex: ~U[2020-3-10 10:30:0:0]
     - `:invoice_id` [string, default nil]: filter for the IssuingBillingInvoice id to which the retrieved IssuingBillingTransactions belong. ex: "5656565656565656"
     - `:tags` [list of strings, default []]: tags to filter retrieved structs. ex: ["tony", "stark"]
-    - `:user` [Organization/Project, default nil]: Organization or Project struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
+    - `:user` [Organization/Project/ApiClient, default nil]: Organization, Project or ApiClient struct returned from StarkInfra.project(). Only necessary if default project or organization has not been set in configs.
 
   ## Return:
     - list of IssuingBillingTransaction structs with updated attributes
@@ -146,7 +147,7 @@ defmodule StarkInfra.IssuingBillingTransaction do
     before: DateTime.t() | binary,
     invoice_id: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     {:ok, {binary, [IssuingBillingTransaction.t()]}} |
     {:error, [Error.t()]}
@@ -164,7 +165,7 @@ defmodule StarkInfra.IssuingBillingTransaction do
     before: DateTime.t() | binary,
     invoice_id: binary,
     tags: [binary],
-    user: Project.t() | Organization.t() | nil
+    user: Project.t() | Organization.t() | ApiClient.t() | nil
   ) ::
     [IssuingBillingTransaction.t()]
   def page!(options \\ []) do

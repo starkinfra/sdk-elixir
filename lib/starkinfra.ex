@@ -6,6 +6,7 @@ defmodule StarkInfra do
 
   alias StarkInfra.Project
   alias StarkInfra.Organization
+  alias StarkInfra.ApiClient
   alias StarkInfra.Utils.Check
 
   @doc """
@@ -75,5 +76,41 @@ defmodule StarkInfra do
       )
 
     Organization.validate(environment, id, private_key, workspace_id)
+  end
+
+  @doc """
+  The ApiClient struct is an authentication entity for the SDK that signs your
+  requests with the credentials of an API Client.
+  All requests to the Stark Infra API must be authenticated via an SDK user,
+  which must have been previously created before you can use it in this SDK.
+  ApiClients may be passed as the user parameter on each request or may be defined
+  as the default user at the start (See README).
+  If you are accessing a specific Workspace using ApiClient credentials, you should
+  specify the workspace ID when building the ApiClient struct or by request, using
+  the ApiClient.replace(api_client, workspace_id) method, which creates a copy of the api_client
+  struct with the altered workspace ID.
+
+  ## Parameters (required):
+    - `:environment` [atom]: environment where the api_client is being used. ex: :sandbox or :production
+    - `:id` [string]: unique id required to identify api_client. ex: "5656565656565656"
+    - `:private_key` [string]: PEM string of the private key linked to the api_client.
+
+  ## Parameters (optional):
+    - `:workspace_id` [string]: unique id of the accessed Workspace, if any. ex: nil or "4848484848484848"
+  """
+  @spec api_client(
+    environment: :production | :sandbox,
+    id: binary,
+    private_key: binary,
+    workspace_id: binary | nil
+  ) :: ApiClient.t()
+  def api_client(parameters) do
+    %{environment: environment, id: id, private_key: private_key, workspace_id: workspace_id} =
+      Enum.into(
+        parameters |> Check.enforced_keys([:environment, :id, :private_key]),
+        %{workspace_id: nil}
+      )
+
+    ApiClient.validate(environment, id, private_key, workspace_id)
   end
 end
